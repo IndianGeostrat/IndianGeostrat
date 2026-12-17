@@ -429,15 +429,6 @@
         }
         .eq-bar { transform-origin: bottom; }
 
-        /* Preloader */
-        #preloader {
-            position: fixed; inset: 0; z-index: 100;
-            background: #020611;
-            display: flex; align-items: center; justify-content: center;
-            transition: opacity 0.55s ease, visibility 0.55s ease;
-        }
-        #preloader.hidden-loader { opacity: 0; visibility: hidden; pointer-events: none; }
-
         /* Scrollbars */
         ::-webkit-scrollbar { width: 7px; height: 7px; }
         ::-webkit-scrollbar-track { background: transparent; }
@@ -813,23 +804,6 @@
 
     <!-- Subtle Pointer Glow (Desktop Only) -->
     <div id="cursor-glow" aria-hidden="true"></div>
-
-    <!-- Preloader -->
-    <div id="preloader">
-        <div class="flex flex-col items-center gap-5">
-            <div class="relative w-20 h-20">
-                <div class="absolute inset-0 rounded-2xl border-2 border-saffron/20"></div>
-                <div class="absolute inset-0 rounded-2xl border-2 border-transparent border-t-saffron border-r-amber-400 animate-spin"></div>
-                <img src="Gemini_Generated_Image_fa0vuzfa0vuzfa0v.jpg" alt="Indian Geostrat"
-                     class="absolute inset-2 w-16 h-16 rounded-xl object-cover shadow-lg"
-                     onerror="this.src='https://placehold.co/120x120/0B142A/FF9933?text=IG'">
-            </div>
-            <div class="text-center">
-                <p class="font-serif font-bold tracking-wider text-white text-sm">INDIAN GEOSTRAT</p>
-                <p class="font-mono text-[10px] tracking-[0.25em] uppercase text-saffron/80 mt-1">Initializing Intelligence Feed</p>
-            </div>
-        </div>
-    </div>
 
     <!-- Reading Progress Bar -->
     <div id="reading-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-saffron via-amber-400 to-emerald-400 z-[90] w-0 transition-all duration-100"></div>
@@ -3086,10 +3060,6 @@
 
         document.getElementById("mobile-menu-btn").addEventListener("click", () => {
             document.getElementById("mobile-menu").classList.toggle("hidden");
-        });
-
-        window.addEventListener("load", () => {
-            setTimeout(() => document.getElementById("preloader")?.classList.add("hidden-loader"), 450);
         });
 
         document.addEventListener("DOMContentLoaded", () => {
