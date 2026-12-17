@@ -1,0 +1,72 @@
+INDIAN GEOSTRAT — UPDATED WEBSITE & GEOSTRAT AI KIT
+====================================================
+Owner: Sayantan Sen
+
+1. FILES INCLUDED IN THIS ZIP:
+   - index.html                                  (Updated Indian Geostrat site: Owner set to Sayantan Sen, JotForm removed, Geostrat AI widget embedded, upgraded animated background)
+   - Code.gs                                     (Google Drive Auto-Sync Apps Script Web App)
+   - Gemini_Generated_Image_fa0vuzfa0vuzfa0v.jpg (Indian Geostrat logo)
+   - image_ca9d6d.jpg                            (Google Pay / UPI QR code)
+   - SETUP_GUIDE.txt                             (This guide)
+   - geostrat-ai-workspace/index.html            (Full Geostrat AI Research Workspace source backup; author/owner set to Sayantan Sen)
+
+   Keep index.html, Gemini_Generated_Image_fa0vuzfa0vuzfa0v.jpg, and image_ca9d6d.jpg
+   together in the same folder when testing locally or deploying to Netlify.
+
+2. OWNER CONFIGURATION:
+   - Owner Name: Sayantan Sen
+   - Controlled in one place inside index.html via CONFIG.OWNER_NAME (auto-updates
+     the About page badge & Mission card, Contact Headquarters card, Footer copyright,
+     and the Geostrat AI assistant system prompt & offline answers).
+   - Also set in <meta name="author" content="Sayantan Sen"> in both index.html and
+     geostrat-ai-workspace/index.html, and in the workspace AI instructions.
+
+3. WHAT WAS UPGRADED IN index.html:
+   - Replaced the old JotForm AI embed with the embedded Geostrat AI floating assistant
+     connected to https://geostrat-shared-ai.srimonbanik2007.workers.dev
+     (/api/cloud/status, /api/cloud/gemini, /api/cloud/chat).
+   - Trained the assistant on live Indian Geostrat site state (owner, IST date,
+     login/trial status, active language filter, Drive sync status, seed archive range)
+     plus a built-in EN / বাংলা / हिन्दी offline fallback and one-click action buttons.
+   - Added direct link to the full workspace at https://geostratai.dpdns.org/.
+   - Embedded the Geostrat AI emblem directly (no broken icon dependency).
+   - Upgraded the animated background with shifting cosmic gradients, a rotating conic
+     silk aurora ribbon, scrolling grid, twinkling parallax starfield, sweeping
+     scanline, tilted orbital rings with satellites, expanding radar pulses, and
+     gliding telemetry streaks (dark & light mode + prefers-reduced-motion support).
+
+4. CORS SETUP FOR LIVE CLOUDFLARE WORKER:
+   - Because the assistant sends requests from your Indian Geostrat domain
+     (and/or localhost when testing in Chrome) to:
+       https://geostrat-shared-ai.srimonbanik2007.workers.dev
+     make sure your Worker's Access-Control-Allow-Origin header allows your site domain.
+   - If opened offline or directly via file:// where CORS is blocked, the widget
+     automatically switches to "Built-in guide" mode with EN/BN/HI fallback replies
+     and working quick-action buttons.
+
+5. CONNECT GOOGLE DRIVE AUTO-SYNC (ONE-TIME, 2 MINUTES):
+   a) Put all daily newspapers/folders inside one main Google Drive folder.
+      Share that main folder as "Anyone with the link -> Viewer" so readers can open it.
+   b) Copy the folder ID from its URL:
+      https://drive.google.com/drive/folders/YOUR_FOLDER_ID
+   c) Go to https://script.google.com -> New project -> paste Code.gs
+   d) Replace PASTE_YOUR_GOOGLE_DRIVE_FOLDER_ID_HERE with your folder ID.
+   e) Click Deploy -> New deployment -> Web app:
+      - Execute as: Me
+      - Who has access: Anyone
+   f) Copy the generated https://script.google.com/macros/s/.../exec URL.
+   g) Paste it into CONFIG.DRIVE_FEED_URL inside index.html (line ~1757),
+      OR test it instantly by clicking the Gear icon in the Archive bar.
+   h) From then on, simply upload a folder or PDF named with the date
+      (e.g., 2026-12-18 or 18 Dec 2026) — or upload directly without renaming —
+      and the website links that day automatically!
+
+6. GOOGLE PAY / UPI DETAILS CONFIGURED:
+   - Kept unchanged from image_ca9d6d.jpg so existing UPI payments remain valid:
+     UPI ID:     srimonbanik2007@okicici
+     Payee Name: Srimon Banik
+     Price:      Rs 10/month (after 30-day free trial)
+   - For bank-verified automatic payment unlock across devices (no manual UTR),
+     connect a payment gateway (Razorpay / Cashfree) with a backend webhook.
+   - For cross-device accounts & non-resettable free trials, connect Firebase
+     Auth + Firestore. (Current version uses localStorage for immediate testing.)
