@@ -6,7 +6,6 @@
     <title>Indian Geostrat | Daily Geopolitical Intelligence & Digital Editions</title>
     <meta name="description" content="Curated daily newspapers and geopolitical briefings in English, Bengali, and Hindi. Start your 1-month free trial upon login.">
     <meta name="geostrat-shared-ai" content="https://geostrat-shared-ai.srimonbanik2007.workers.dev">
-    <meta name="author" content="Sayantan Sen">
 
     <!-- Editorial & Telemetry Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1309,10 +1308,6 @@
                 <span class="font-mono text-xs font-bold uppercase tracking-widest text-saffron">Our Story</span>
                 <h1 class="font-serif font-black text-4xl sm:text-6xl text-slate-900 dark:text-white mt-3">About Indian Geostrat</h1>
                 <div class="w-24 h-1 bg-gradient-to-r from-saffron to-emerald-400 rounded-full mx-auto mt-6"></div>
-                <div class="mt-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-saffron/10 border border-saffron/30 text-xs font-mono font-bold uppercase tracking-wider text-saffron">
-                    <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-                    <span>Owner: <span data-owner-name>Sayantan Sen</span></span>
-                </div>
             </div>
 
             <blockquote class="surface-glass rounded-3xl p-8 sm:p-12 text-center font-serif italic text-2xl sm:text-3xl text-slate-800 dark:text-slate-100 leading-snug shadow-xl mb-14">
@@ -1327,9 +1322,6 @@
                     </p>
                     <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
                         By curating daily newspapers in English, Bengali, and Hindi, we give students, civil service aspirants, researchers, and professionals a clutter-free view of national and international affairs.
-                    </p>
-                    <p class="mt-5 pt-4 border-t border-slate-200 dark:border-white/10 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        Owned &amp; Operated by <span data-owner-name class="text-saffron font-bold normal-case tracking-normal text-sm">Sayantan Sen</span>
                     </p>
                 </div>
                 <div class="surface-glass rounded-3xl p-8">
@@ -1374,15 +1366,6 @@
             <div class="grid lg:grid-cols-5 gap-8">
                 <div class="lg:col-span-2 surface-glass rounded-3xl p-8 sm:p-10 shadow-xl space-y-8">
                     <h3 class="font-serif font-bold text-2xl text-slate-900 dark:text-white">Headquarters</h3>
-                    <div class="flex items-start gap-4">
-                        <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 shrink-0">
-                            <i data-lucide="user-check" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Owner</h4>
-                            <p class="text-sm sm:text-base font-semibold text-slate-800 dark:text-white"><span data-owner-name>Sayantan Sen</span></p>
-                        </div>
-                    </div>
                     <div class="flex items-start gap-4">
                         <div class="p-3 rounded-xl bg-saffron/15 border border-saffron/30 text-saffron shrink-0">
                             <i data-lucide="map-pin" class="w-5 h-5"></i>
@@ -1495,7 +1478,7 @@
                 </div>
             </div>
             <div class="pt-7 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-                <p>&copy; <span id="footer-year">2026</span> Indian Geostrat &middot; Owner: <span data-owner-name class="text-slate-300 font-semibold">Sayantan Sen</span>. All rights reserved.</p>
+                <p>&copy; <span id="footer-year">2026</span> Indian Geostrat. All rights reserved.</p>
                 <div class="flex gap-5">
                     <button onclick="navigate('about')" class="hover:text-white transition-colors">Privacy &amp; Model</button>
                     <button onclick="openDriveSetupModal()" class="hover:text-saffron transition-colors">Drive Auto-Sync Setup</button>
@@ -1758,9 +1741,6 @@
 
             // Optional Razorpay Key ID (e.g. "rzp_live_xxxx") for webhook-verified auto-unlock later
             RAZORPAY_KEY_ID: "",
-
-            // Brand / Website Owner
-            OWNER_NAME: "Sayantan Sen",
 
             // Google Pay / UPI details extracted from uploaded image_ca9d6d.jpg
             UPI_ID: "srimonbanik2007@okicici",
@@ -2112,7 +2092,6 @@
             document.getElementById("audio-title").textContent = `${TODAY_IST.shortMonth} ${TODAY_IST.day} Digest`;
             document.getElementById("deck-month-badge").textContent = `${TODAY_IST.shortMonth} ${TODAY_IST.year}`;
             document.getElementById("footer-year").textContent = TODAY_IST.year;
-            document.querySelectorAll("[data-owner-name]").forEach(el => { el.textContent = CONFIG.OWNER_NAME; });
         }
 
         function renderHeroDeck() {
@@ -3133,6 +3112,7 @@
             const metaOrigin = document.querySelector('meta[name="geostrat-shared-ai"]')?.content || "";
             const WORKER_ORIGIN = (metaOrigin || "https://geostrat-shared-ai.srimonbanik2007.workers.dev").replace(/\/+$/, "");
             const FULL_WORKSPACE_URL = "https://geostratai.dpdns.org/";
+            const AI_OWNER_NAME = "Sayantan Sen"; // Kept strictly inside the AI (not shown on the website)
 
             const launcher = document.getElementById("gsai-launcher");
             const widget = document.getElementById("gsai-widget");
@@ -3260,7 +3240,7 @@
                     "- Accounts & 30-Day Free Trial: Sign up or log in with Email/Password or quick Google login. Every new account automatically gets a " + (cfg.FREE_TRIAL_DAYS || 30) + "-day free trial. Accounts currently persist in localStorage for instant testing (Firebase Auth + Firestore recommended for cross-device sync).",
                     "- Pricing & UPI Payment: Standard rate is ₹30/month, currently offered at ₹" + (cfg.PRICE_INR || 10) + "/month for " + (cfg.PAID_PLAN_DAYS || 30) + " days via Google Pay / PhonePe / Paytm / any UPI app. UPI ID: " + (cfg.UPI_ID || "srimonbanik2007@okicici") + " | Payee: " + (cfg.PAYEE_NAME || "Srimon Banik") + ". Includes dynamic amount QR, static QR (`image_ca9d6d.jpg`), and UTR verification.",
                     "- Refund Policy: 7-day 50% return policy. Email " + (cfg.CONTACT_EMAIL || "indiangeostrat@gmail.com") + " within 7 days of payment.",
-                    "- Owner: " + (cfg.OWNER_NAME || "Sayantan Sen") + " (Indian Geostrat).",
+                    "- Owner: " + AI_OWNER_NAME + " (Indian Geostrat).",
                     "- Contact & Headquarters: Street No. 18, DN Block, Sector V, Salt Lake City, Calcutta, West Bengal, 700091. Email: " + (cfg.CONTACT_EMAIL || "indiangeostrat@gmail.com") + ".",
                     "- Official Channels: YouTube https://www.youtube.com/@IndianGeostrat | X https://x.com/IndianGeostrat | LinkedIn https://linkedin.com/in/indian-geostrat-00918a245.",
                     "- Full Geostrat AI Workspace (https://geostratai.dpdns.org/): Direct users there for file/CSV analysis, image/video generation, slide presentations, live website previews, and Code Lab.",
@@ -3411,7 +3391,7 @@
 
             function localTrainedReply(userText) {
                 const q = userText.toLowerCase();
-                const cfg = (typeof CONFIG !== "undefined") ? CONFIG : { OWNER_NAME: "Sayantan Sen", UPI_ID: "srimonbanik2007@okicici", PAYEE_NAME: "Srimon Banik", PRICE_INR: 10, FREE_TRIAL_DAYS: 30, CONTACT_EMAIL: "indiangeostrat@gmail.com" };
+                const cfg = (typeof CONFIG !== "undefined") ? CONFIG : { UPI_ID: "srimonbanik2007@okicici", PAYEE_NAME: "Srimon Banik", PRICE_INR: 10, FREE_TRIAL_DAYS: 30, CONTACT_EMAIL: "indiangeostrat@gmail.com" };
 
                 if (/upi|gpay|google pay|phonepe|paytm|utr|qr|পেমেন্ট|पेमेंट/.test(q)) {
                     return `**Pay ₹${cfg.PRICE_INR}/month via UPI**\n• UPI ID: \`${cfg.UPI_ID}\`\n• Payee: **${cfg.PAYEE_NAME}**\n• Use the dynamic amount QR, static QR (\`image_ca9d6d.jpg\`), or GPay/PhonePe/Paytm deep links in the payment modal, then submit your **UTR** to unlock 30 days.`;
@@ -3423,10 +3403,10 @@
                     return "**Google Drive Auto-Sync**\n• Put daily folders/PDFs inside one shared Drive folder (Viewer access).\n• Deploy `Code.gs` as a Google Apps Script Web App (`Execute as: Me`, `Access: Anyone`).\n• Paste the `/exec` URL into `CONFIG.DRIVE_FEED_URL` or click the Gear icon in the Archive section to sync automatically (5-min cache).";
                 }
                 if (/owner|founder|proprietor|who owns|who runs|sayantan|মালিক|मालिक/.test(q)) {
-                    return `**Indian Geostrat Owner**\n• **Owner**: **${cfg.OWNER_NAME || "Sayantan Sen"}**\n• **Email**: [${cfg.CONTACT_EMAIL}](mailto:${cfg.CONTACT_EMAIL})\n• **Headquarters**: Street No. 18, DN Block, Sector V, Salt Lake City, Calcutta, West Bengal, 700091.`;
+                    return `**Indian Geostrat Owner**\n• **Owner**: **${AI_OWNER_NAME}**\n• **Email**: [${cfg.CONTACT_EMAIL}](mailto:${cfg.CONTACT_EMAIL})\n• **Headquarters**: Street No. 18, DN Block, Sector V, Salt Lake City, Calcutta, West Bengal, 700091.`;
                 }
                 if (/refund|return|contact|email|address|headquarter|location|calcutta|salt lake|রিফান্ড|रिफंड|संपर्क/.test(q)) {
-                    return `**Contact & Refund Policy**\n• **Owner**: **${cfg.OWNER_NAME || "Sayantan Sen"}**\n• **7-day 50% refund**: email [${cfg.CONTACT_EMAIL}](mailto:${cfg.CONTACT_EMAIL}) within 7 days of payment.\n• **Address**: Street No. 18, DN Block, Sector V, Salt Lake City, Calcutta, West Bengal, 700091.\n• **Channels**: [YouTube](https://www.youtube.com/@IndianGeostrat) · [X](https://x.com/IndianGeostrat) · [LinkedIn](https://linkedin.com/in/indian-geostrat-00918a245)`;
+                    return `**Contact & Refund Policy**\n• **Owner**: **${AI_OWNER_NAME}**\n• **7-day 50% refund**: email [${cfg.CONTACT_EMAIL}](mailto:${cfg.CONTACT_EMAIL}) within 7 days of payment.\n• **Address**: Street No. 18, DN Block, Sector V, Salt Lake City, Calcutta, West Bengal, 700091.\n• **Channels**: [YouTube](https://www.youtube.com/@IndianGeostrat) · [X](https://x.com/IndianGeostrat) · [LinkedIn](https://linkedin.com/in/indian-geostrat-00918a245)`;
                 }
                 if (/lang|english|hindi|bengali|bangla|বাংলা|हिन्दी/.test(q)) {
                     return "**Supported Languages**\nDaily editions are curated in **English**, **Hindi (हिन्दी)**, and **Bengali (বাংলা)**. Use the language filter chips in the Archive section—and switch my chat language with **EN / বাংলা / हिन्दी** above.";

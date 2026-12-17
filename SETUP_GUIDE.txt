@@ -1,25 +1,25 @@
 INDIAN GEOSTRAT — UPDATED WEBSITE & GEOSTRAT AI KIT
 ====================================================
-Owner: Sayantan Sen
+Owner Visibility: Hidden on website UI & meta tags — AI assistant only
 
 1. FILES INCLUDED IN THIS ZIP:
-   - index.html                                  (Updated Indian Geostrat site: Owner set to Sayantan Sen, JotForm removed, Geostrat AI widget embedded, upgraded animated background)
+   - index.html                                  (Updated Indian Geostrat site: owner name hidden on site UI/meta, kept only inside Geostrat AI widget; JotForm removed; upgraded animated background)
    - Code.gs                                     (Google Drive Auto-Sync Apps Script Web App)
    - Gemini_Generated_Image_fa0vuzfa0vuzfa0v.jpg (Indian Geostrat logo)
    - image_ca9d6d.jpg                            (Google Pay / UPI QR code)
    - SETUP_GUIDE.txt                             (This guide)
-   - geostrat-ai-workspace/index.html            (Full Geostrat AI Research Workspace source backup; author/owner set to Sayantan Sen)
+   - geostrat-ai-workspace/index.html            (Full Geostrat AI Research Workspace source backup; author meta removed, owner kept only in AI instructions)
 
    Keep index.html, Gemini_Generated_Image_fa0vuzfa0vuzfa0v.jpg, and image_ca9d6d.jpg
    together in the same folder when testing locally or deploying to Netlify.
 
-2. OWNER CONFIGURATION:
-   - Owner Name: Sayantan Sen
-   - Controlled in one place inside index.html via CONFIG.OWNER_NAME (auto-updates
-     the About page badge & Mission card, Contact Headquarters card, Footer copyright,
-     and the Geostrat AI assistant system prompt & offline answers).
-   - Also set in <meta name="author" content="Sayantan Sen"> in both index.html and
-     geostrat-ai-workspace/index.html, and in the workspace AI instructions.
+2. OWNER CONFIGURATION (AI-ONLY):
+   - The owner name is NOT displayed on the website (About, Contact, Footer,
+     site CONFIG, or HTML <meta name="author"> tags).
+   - It is stored ONLY inside the AI:
+     * index.html -> initGeostratAIAssistant() -> AI_OWNER_NAME (used in the
+       cloud system prompt and built-in offline answers when asked).
+     * geostrat-ai-workspace/index.html -> chat system instruction prompts.
 
 3. WHAT WAS UPGRADED IN index.html:
    - Replaced the old JotForm AI embed with the embedded Geostrat AI floating assistant
