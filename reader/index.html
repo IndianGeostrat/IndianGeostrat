@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101e2b"><meta name="description" content="Read Indian Geostrat’s English, Bengali and Hindi newspaper editions and browse the archive by publication date.">
+<title>Indian Geostrat — The Newspaper Desk</title>
+<link rel="icon" href="/Gemini_Generated_Image_.jpg"><link rel="stylesheet" href="./desk.css">
+<script defer src="./reader-config.js"></script><script defer src="./reader.js"></script></head>
+<body><a href="#editions" class="skip">Skip to editions</a>
+<header><div class="wrap mast"><a class="brand" href="#top"><span class="monogram" aria-hidden="true">ig<span>.</span></span><span>Indian Geostrat</span></a>
+<nav aria-label="Primary"><a href="#editions">Editions</a><a href="#membership">Membership</a><a href="#about">About</a></nav>
+<button class="account" id="account">Sign in</button></div></header>
+<main id="top"><section class="hero"><div class="wrap hero-grid"><div class="hero-copy">
+<p class="rubric"><i></i> THE NEWSPAPER DESK</p><h1>The daily<br><em>edition.</em></h1>
+<p class="deck">A reading room for newspapers in English, বাংলা and हिंदी. Open an edition by date and choose your paper.</p>
+<div class="actions"><a class="button accent" href="#editions">Browse editions</a><a class="hero-link" href="#membership">Reader membership</a></div></div>
+<figure><img src="./art/kolkata-globe.svg" alt="A cartographic globe centered on South Asia, with Kolkata marked"><figcaption><span>KOLKATA</span> 22.57° N &nbsp; 88.36° E</figcaption></figure>
+</div></section>
+<div class="datebar"><div class="wrap"><span id="mastDate"></span><span>Kolkata <b>·</b> Indian Standard Time</span></div></div>
+<section id="editions" class="wrap section"><div class="section-head"><div><p class="rubric ink"><i></i> READING ROOM</p><h2>Edition archive</h2></div>
+<button class="outline" id="today">Today’s edition</button></div>
+<div class="archive-grid"><div class="calendar panel"><div class="month-head"><button id="prev" aria-label="Previous month">‹</button><h3 id="month"></h3><button id="next" aria-label="Next month">›</button></div>
+<div class="week" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+<div id="days" class="days" aria-label="Publication dates"></div><div class="legend"><i></i> Published edition</div></div>
+<article class="issue panel"><div><p class="rubric ink" id="issueLabel">SELECTED EDITION</p><h3 id="issueHeading">Loading the archive…</h3><p id="issueMeta" role="status" aria-live="polite"></p></div>
+<div id="papers"></div><div class="issue-actions"><button id="read" class="button dark" hidden>Open edition</button><button class="textbtn" id="latest" hidden>Find latest edition</button><button class="textbtn" id="refresh">Refresh</button></div></article></div>
+</section>
+<section id="membership" class="wrap"><div class="membership"><div><p class="rubric"><i></i> READER MEMBERSHIP</p><h2>Your first month is free.</h2><p>Sign in by email for one calendar month of access. Your trial starts on your first verified sign-in.</p></div>
+<div class="member-action"><button class="button accent" id="join">Start free month</button><span id="passInfo">No payment details needed</span></div></div></section>
+<section id="about" class="wrap section about"><div><p class="rubric ink"><i></i> ABOUT THE DESK</p><h2>Indian Geostrat</h2><p>Based in Kolkata, Indian Geostrat curates regional, national and international newspapers in three languages.</p></div><div><h3>Reader support</h3><a href="mailto:indiangeostrat@gmail.com">indiangeostrat@gmail.com</a><p>Monthly access is ₹10 at the introductory rate (standard ₹30). For refund requests, contact the desk within seven days of payment under the existing 50% refund policy.</p><a href="https://www.youtube.com/watch?v=1YMSyaVNIU8" target="_blank" rel="noopener">Watch the reading guide</a></div></section></main>
+<footer><div class="wrap"><span>© <span id="year"></span> Indian Geostrat</span><div><a href="https://x.com/IndianGeostrat">X</a><a href="https://www.youtube.com/@IndianGeostrat">YouTube</a><a href="https://www.linkedin.com/in/indian-geostrat-00918a245/">LinkedIn</a></div></div></footer>
+<dialog id="auth"><button id="close" class="close" aria-label="Close">×</button><p class="rubric ink"><i></i> READER ACCOUNT</p><h2 id="dialogTitle">Sign in to read</h2><p id="dialogIntro">We’ll email you a one-time code.</p>
+<form id="form"><label id="emailLabel">Email address<input id="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label id="codeLabel" hidden>Sign-in code<input id="code" autocomplete="one-time-code" maxlength="10" autocapitalize="characters"></label>
+<button class="button dark" id="submit">Send code</button></form><div id="memberControls" hidden><button class="button dark" id="pay" hidden>Pay ₹10 with UPI</button><button id="confirm" class="textbtn" hidden>Check payment status</button><button class="outline" id="logout">Sign out</button></div><p id="feedback" role="status" aria-live="polite"></p></dialog>
+<dialog id="viewer"><div class="viewer-head"><strong id="pdfName"></strong><button class="outline" id="closeViewer">Close</button></div><p id="pdfStatus" role="status"></p><div id="pdfBody"></div></dialog>
+<noscript>Enable JavaScript to browse editions and sign in.</noscript></body></html>
