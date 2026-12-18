@@ -140,205 +140,135 @@
             overflow-x: hidden;
         }
 
-        /* Animated Christmas & New Year 2027 Geostrategic Background */
+        /* Animated Christmas Winter Wonderland Background */
         .geo-bg-layer {
             position: fixed;
             inset: 0;
             z-index: 0;
             pointer-events: none;
             overflow: hidden;
-            background:
-                radial-gradient(ellipse 88% 68% at 12% 16%, rgba(190, 18, 60, 0.13), transparent 58%),
-                radial-gradient(ellipse 85% 68% at 88% 20%, rgba(16, 185, 129, 0.13), transparent 60%),
-                radial-gradient(ellipse 80% 62% at 50% 94%, rgba(245, 158, 11, 0.14), transparent 60%),
-                radial-gradient(ellipse 70% 55% at 72% 72%, rgba(56, 189, 248, 0.10), transparent 60%),
-                var(--bg-primary);
-            background-size: 160% 160%;
-            animation: geoBackdropDrift 24s ease-in-out infinite alternate;
+            background: linear-gradient(180deg, #c6def6 0%, #dcebfa 42%, #eef5fc 78%, #f8fbff 100%);
         }
         html.dark .geo-bg-layer {
+            background: linear-gradient(180deg, #020714 0%, #06142e 38%, #0c2347 72%, #16365c 100%);
+        }
+
+        /* Flowing Aurora Borealis (Northern Lights) */
+        .xmas-aurora {
+            position: absolute;
+            top: -10%;
+            left: -18%;
+            right: -18%;
+            height: 58%;
+            filter: blur(46px);
+            opacity: 0.55;
+            pointer-events: none;
+            will-change: transform, opacity;
             background:
-                radial-gradient(ellipse 78% 64% at 14% 18%, rgba(159, 18, 57, 0.30), transparent 60%),
-                radial-gradient(ellipse 80% 64% at 86% 22%, rgba(6, 95, 70, 0.36), transparent 62%),
-                radial-gradient(ellipse 72% 58% at 54% 90%, rgba(180, 83, 9, 0.24), transparent 62%),
-                radial-gradient(ellipse 68% 54% at 32% 66%, rgba(14, 116, 144, 0.18), transparent 60%),
-                #040c10;
-            background-size: 170% 170%;
+                radial-gradient(ellipse 65% 42% at 24% 48%, rgba(16, 185, 129, 0.24), transparent 72%),
+                radial-gradient(ellipse 60% 38% at 62% 36%, rgba(56, 189, 248, 0.22), transparent 70%),
+                radial-gradient(ellipse 52% 34% at 84% 52%, rgba(244, 63, 94, 0.14), transparent 68%),
+                radial-gradient(ellipse 48% 30% at 44% 62%, rgba(253, 224, 71, 0.12), transparent 68%);
+            animation: xmasAuroraDrift 20s ease-in-out infinite alternate;
         }
-        @keyframes geoBackdropDrift {
-            0%   { background-position: 0% 0%; }
-            50%  { background-position: 100% 35%; }
-            100% { background-position: 25% 100%; }
+        html:not(.dark) .xmas-aurora {
+            opacity: 0.34;
+            filter: blur(52px);
         }
-        .geo-ribbon {
+        .xmas-aurora-ribbon {
             position: absolute;
-            inset: -25%;
-            background: conic-gradient(
-                from 120deg at 50% 45%,
-                rgba(220, 38, 38, 0.09),
-                rgba(250, 204, 21, 0.09),
-                rgba(16, 185, 129, 0.10),
-                rgba(56, 189, 248, 0.08),
-                rgba(220, 38, 38, 0.09)
-            );
-            filter: blur(48px);
-            animation: geoRibbonSpin 38s linear infinite;
-            will-change: transform;
+            top: 4%;
+            left: -15%;
+            width: 130%;
+            height: 36%;
+            border-radius: 50%;
+            filter: blur(54px);
+            opacity: 0.28;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(52, 211, 153, 0.35) 26%,
+                rgba(125, 211, 252, 0.28) 52%,
+                rgba(251, 113, 133, 0.18) 76%,
+                transparent 100%);
+            transform: rotate(-4deg);
+            animation: xmasRibbonWave 16s ease-in-out infinite alternate;
         }
-        html:not(.dark) .geo-ribbon { opacity: 0.50; }
-        @keyframes geoRibbonSpin {
-            from { transform: rotate(0deg) scale(1.2); }
-            to   { transform: rotate(360deg) scale(1.2); }
+        html:not(.dark) .xmas-aurora-ribbon { opacity: 0.18; }
+        @keyframes xmasAuroraDrift {
+            0%   { transform: translate3d(-4%, -2%, 0) scale(1); opacity: 0.46; }
+            50%  { transform: translate3d(3%, 3%, 0) scale(1.06); opacity: 0.68; }
+            100% { transform: translate3d(-2%, 5%, 0) scale(1.02); opacity: 0.52; }
         }
-        .geo-grid {
-            position: absolute;
-            inset: -64px;
-            background-image:
-                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-            background-size: 64px 64px;
-            mask-image: radial-gradient(ellipse 90% 80% at 50% 38%, black 28%, transparent 100%);
-            -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 38%, black 28%, transparent 100%);
-            animation: geoGridScroll 20s linear infinite;
-            will-change: transform;
-            opacity: 0.72;
+        @keyframes xmasRibbonWave {
+            0%   { transform: translate3d(-5%, 0, 0) rotate(-6deg) scaleY(0.92); }
+            100% { transform: translate3d(5%, 18px, 0) rotate(-1deg) scaleY(1.16); }
         }
-        @keyframes geoGridScroll {
-            from { transform: translate3d(0, 0, 0); }
-            to   { transform: translate3d(64px, 64px, 0); }
-        }
-        .geo-stars {
-            position: absolute;
-            inset: -4%;
-            background-image:
-                radial-gradient(circle at 12% 24%, rgba(255, 255, 255, 0.80) 0 1px, transparent 2.2px),
-                radial-gradient(circle at 38% 14%, rgba(254, 240, 138, 0.85) 0 1.3px, transparent 2.6px),
-                radial-gradient(circle at 72% 18%, rgba(255, 195, 110, 0.78) 0 1.1px, transparent 2.4px),
-                radial-gradient(circle at 86% 52%, rgba(186, 230, 253, 0.78) 0 1.1px, transparent 2.4px),
-                radial-gradient(circle at 24% 68%, rgba(252, 165, 165, 0.60) 0 1px, transparent 2.2px),
-                radial-gradient(circle at 64% 78%, rgba(110, 231, 183, 0.70) 0 1.1px, transparent 2.3px);
-            background-size: 320px 280px;
-            animation: geoStarTwinkle 5.8s ease-in-out infinite alternate;
-            opacity: 0.62;
-        }
-        html:not(.dark) .geo-stars { opacity: 0.14; }
-        @keyframes geoStarTwinkle {
-            from { opacity: 0.34; transform: translate3d(0, 0, 0); }
-            to   { opacity: 0.88; transform: translate3d(-12px, 8px, 0); }
-        }
-        .geo-scanline {
+
+        /* Bottom Responsive Snowy Pine Landscape & Alpine Cabin */
+        .xmas-landscape {
             position: absolute;
             left: 0;
             right: 0;
-            height: 220px;
-            background: linear-gradient(180deg, transparent 0%, rgba(250, 204, 21, 0.08) 45%, rgba(16, 185, 129, 0.06) 55%, transparent 100%);
-            animation: scanline 10s linear infinite;
-            opacity: 0.82;
-        }
-        html:not(.dark) .geo-scanline {
-            background: linear-gradient(180deg, transparent 0%, rgba(217, 119, 6, 0.08) 50%, transparent 100%);
-        }
-        .aurora-orb {
-            position: absolute;
-            border-radius: 9999px;
-            filter: blur(105px);
-            will-change: transform;
-        }
-        .aurora-saffron {
-            width: 48rem; height: 48rem;
-            top: -16rem; left: -12rem;
-            background: radial-gradient(circle, rgba(225, 29, 72, 0.30), transparent 68%);
-            animation: aurora1 15s ease-in-out infinite alternate;
-        }
-        .aurora-blue {
-            width: 50rem; height: 50rem;
-            top: -10rem; right: -14rem;
-            background: radial-gradient(circle, rgba(16, 185, 129, 0.28), transparent 68%);
-            animation: aurora2 19s ease-in-out infinite alternate;
-        }
-        .aurora-emerald {
-            width: 46rem; height: 46rem;
-            bottom: -16rem; left: 26%;
-            background: radial-gradient(circle, rgba(245, 158, 11, 0.26), transparent 68%);
-            animation: aurora3 21s ease-in-out infinite alternate;
-        }
-        html:not(.dark) .aurora-saffron { opacity: 0.42; }
-        html:not(.dark) .aurora-blue { opacity: 0.40; }
-        html:not(.dark) .aurora-emerald { opacity: 0.42; }
-
-        /* Ambient Shimmering Holiday Background Watermark */
-        .festive-watermark {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 2rem;
+            bottom: 0;
+            width: 100%;
+            height: 150px;
             pointer-events: none;
-            user-select: none;
-            z-index: 0;
-            overflow: hidden;
+            z-index: 1;
+            opacity: 0.92;
         }
-        .festive-wm-top {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-style: italic;
-            font-weight: 800;
-            font-size: clamp(2.8rem, 8.5vw, 7.6rem);
-            line-height: 0.96;
-            letter-spacing: -0.02em;
-            background: linear-gradient(110deg,
-                rgba(254, 240, 138, 0.08) 0%,
-                rgba(251, 113, 133, 0.14) 28%,
-                rgba(254, 249, 195, 0.22) 50%,
-                rgba(110, 231, 183, 0.14) 72%,
-                rgba(254, 240, 138, 0.08) 100%);
-            background-size: 260% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: festiveWmShimmer 12s linear infinite, festiveWmFloat 9s ease-in-out infinite alternate;
-            transform: rotate(-5deg);
+        @media (min-width: 640px) {
+            .xmas-landscape { height: 192px; }
         }
-        .festive-wm-sub {
-            margin-top: 0.35em;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 700;
-            font-size: clamp(0.95rem, 2.2vw, 1.85rem);
-            letter-spacing: 0.34em;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, rgba(167, 243, 208, 0.10), rgba(254, 240, 138, 0.22), rgba(253, 164, 175, 0.12));
-            background-size: 220% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: festiveWmShimmer 10s linear infinite reverse;
-            transform: rotate(-5deg);
+        html:not(.dark) .xmas-landscape { opacity: 0.88; }
+        .xmas-hill-far   { fill: #0a1b33; }
+        .xmas-hill-mid   { fill: #081629; }
+        .xmas-hill-front { fill: #0b1c34; }
+        .xmas-pine-back  { fill: #07192d; }
+        .xmas-pine-front { fill: #0b2638; }
+        .xmas-snow-cap   { fill: #dbeafe; opacity: 0.48; }
+        .xmas-snow-rim   { stroke: rgba(186, 230, 253, 0.36); }
+        .xmas-cabin-wall { fill: #1b1726; }
+        .xmas-cabin-roof { fill: #0f172a; }
+        html:not(.dark) .xmas-hill-far   { fill: #b8cde3; }
+        html:not(.dark) .xmas-hill-mid   { fill: #9bb8d4; }
+        html:not(.dark) .xmas-hill-front { fill: #e4effa; }
+        html:not(.dark) .xmas-pine-back  { fill: #35586e; }
+        html:not(.dark) .xmas-pine-front { fill: #1f4459; }
+        html:not(.dark) .xmas-snow-cap   { fill: #ffffff; opacity: 0.86; }
+        html:not(.dark) .xmas-snow-rim   { stroke: rgba(255, 255, 255, 0.85); }
+        html:not(.dark) .xmas-cabin-wall { fill: #4a2e22; }
+        html:not(.dark) .xmas-cabin-roof { fill: #334155; }
+
+        /* Twinkling Outdoor Tree Lights, Window Glow & Chimney Smoke */
+        .xmas-tree-bulb {
+            animation: xmasBulbBlink 2s ease-in-out infinite alternate;
+            transform-box: fill-box;
+            transform-origin: center;
         }
-        html:not(.dark) .festive-wm-top {
-            background: linear-gradient(110deg,
-                rgba(190, 18, 60, 0.06) 0%,
-                rgba(217, 119, 6, 0.10) 35%,
-                rgba(5, 150, 105, 0.09) 70%,
-                rgba(190, 18, 60, 0.06) 100%);
-            background-size: 260% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
+        @keyframes xmasBulbBlink {
+            0%   { opacity: 0.35; transform: scale(0.85); }
+            100% { opacity: 1;    transform: scale(1.22); }
         }
-        html:not(.dark) .festive-wm-sub {
-            background: linear-gradient(90deg, rgba(5, 150, 105, 0.08), rgba(180, 83, 9, 0.14), rgba(190, 18, 60, 0.08));
-            background-size: 220% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
+        .xmas-window-glow {
+            animation: xmasHearthPulse 3.8s ease-in-out infinite alternate;
         }
-        @keyframes festiveWmShimmer {
-            from { background-position: 0% center; }
-            to   { background-position: 260% center; }
+        @keyframes xmasHearthPulse {
+            0%   { opacity: 0.82; }
+            100% { opacity: 1; }
         }
-        @keyframes festiveWmFloat {
-            from { transform: rotate(-5deg) translateY(-6px); }
-            to   { transform: rotate(-5deg) translateY(8px); }
+        .xmas-smoke {
+            fill: rgba(226, 232, 240, 0.34);
+            animation: xmasSmokeRise 5.6s ease-out infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        html:not(.dark) .xmas-smoke { fill: rgba(148, 163, 184, 0.38); }
+        .xmas-smoke-2 { animation-delay: 1.85s; }
+        .xmas-smoke-3 { animation-delay: 3.7s; }
+        @keyframes xmasSmokeRise {
+            0%   { opacity: 0;    transform: translate(0, 0) scale(0.55); }
+            20%  { opacity: 0.55; }
+            100% { opacity: 0;    transform: translate(18px, -46px) scale(2.1); }
         }
 
         /* Twinkling Christmas Fairy Lights Garland (attached inside fixed top shell) */
@@ -425,8 +355,8 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .geo-bg-layer, .geo-ribbon, .geo-grid, .geo-stars, .geo-scanline, .aurora-orb,
-            .festive-wm-top, .festive-wm-sub, .festive-bulb, .festive-text-gradient {
+            .xmas-aurora, .xmas-aurora-ribbon, .xmas-tree-bulb, .xmas-window-glow, .xmas-smoke,
+            .festive-bulb, .festive-text-gradient {
                 animation: none !important;
             }
         }
@@ -607,7 +537,7 @@
 
         /* Reduced motion safety */
         @media (prefers-reduced-motion: reduce) {
-            .aurora-orb, .geo-scanline, .animate-marquee, .animate-radar-spin, .text-gradient-saffron {
+            .xmas-aurora, .xmas-aurora-ribbon, .animate-marquee, .animate-radar-spin, .text-gradient-saffron {
                 animation: none !important;
             }
         }
@@ -969,20 +899,120 @@
 </head>
 <body class="min-h-screen flex flex-col relative selection:bg-saffron/30 selection:text-saffron">
 
-    <!-- Animated Multi-Layer Quantum Geostrategic Background -->
+    <!-- Animated Christmas Winter Wonderland Background -->
     <div class="geo-bg-layer" aria-hidden="true">
-        <div class="geo-ribbon"></div>
-        <div class="aurora-orb aurora-saffron"></div>
-        <div class="aurora-orb aurora-blue"></div>
-        <div class="aurora-orb aurora-emerald"></div>
-        <div class="geo-stars"></div>
-        <div class="geo-grid"></div>
-        <div class="geo-scanline"></div>
-        <div class="festive-watermark">
-            <div class="festive-wm-top">Merry Christmas</div>
-            <div class="festive-wm-sub">&amp; Happy New Year 2027</div>
-        </div>
+        <div class="xmas-aurora"></div>
+        <div class="xmas-aurora-ribbon"></div>
         <canvas id="geo-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+        <!-- Responsive Snowy Pine Hills, Cozy Cabin, Lit Christmas Tree & Snowman -->
+        <svg class="xmas-landscape" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="xmasWinGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fde68a" stop-opacity="0.72"/>
+                    <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="xmasStarGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+
+            <!-- Far Rolling Snow Hills -->
+            <path class="xmas-hill-far" d="M0,152 Q210,118 430,146 T880,136 T1240,144 Q1350,130 1440,148 L1440,200 L0,200 Z"/>
+            <path class="xmas-snow-rim" fill="none" stroke-width="1.6" d="M0,152 Q210,118 430,146 T880,136 T1240,144 Q1350,130 1440,148"/>
+
+            <!-- Background Pine Forest Silhouette -->
+            <g class="xmas-pine-back">
+                <polygon points="40,158 58,108 76,158"/><polygon points="82,156 106,96 130,156"/>
+                <polygon points="154,158 174,116 194,158"/><polygon points="222,154 246,98 270,154"/>
+                <polygon points="318,154 338,112 358,154"/><polygon points="392,156 416,102 440,156"/>
+                <polygon points="458,156 476,118 494,156"/><polygon points="688,156 710,104 732,156"/>
+                <polygon points="750,154 768,116 786,154"/><polygon points="906,154 930,96 954,154"/>
+                <polygon points="972,156 992,114 1012,156"/><polygon points="1052,156 1076,102 1100,156"/>
+                <polygon points="1178,156 1198,112 1218,156"/><polygon points="1248,158 1274,98 1300,158"/>
+                <polygon points="1338,158 1358,116 1378,158"/><polygon points="1392,160 1414,108 1436,160"/>
+            </g>
+
+            <!-- Midground Snow Ridge -->
+            <path class="xmas-hill-mid" d="M0,166 Q260,140 520,158 Q760,142 980,160 Q1220,144 1440,164 L1440,200 L0,200 Z"/>
+
+            <!-- Cozy Alpine Cabin (Positioned at x=520..606 so visible on both mobile & desktop) -->
+            <g transform="translate(522, 114)">
+                <circle class="xmas-smoke" cx="62" cy="-2" r="4.5"/>
+                <circle class="xmas-smoke xmas-smoke-2" cx="64" cy="-4" r="5"/>
+                <circle class="xmas-smoke xmas-smoke-3" cx="61" cy="-3" r="4"/>
+                <circle class="xmas-window-glow" cx="30" cy="36" r="30" fill="url(#xmasWinGlow)"/>
+                <circle class="xmas-window-glow" cx="64" cy="36" r="26" fill="url(#xmasWinGlow)"/>
+                <rect x="56" y="4" width="12" height="22" rx="1" fill="#334155"/>
+                <rect x="54" y="2" width="16" height="4" rx="1.5" fill="#e2e8f0"/>
+                <rect class="xmas-cabin-wall" x="12" y="24" width="66" height="34" rx="1.5"/>
+                <polygon class="xmas-cabin-roof" points="2,27 45,2 88,27"/>
+                <path d="M1,26 L45,0 L89,26 Q85,31 79,26 Q71,32 63,25 Q55,30 45,24 Q35,30 27,25 Q18,31 10,26 Q5,30 1,26 Z" fill="#e2e8f0"/>
+                <rect class="xmas-window-glow" x="21" y="33" width="14" height="12" rx="1" fill="#fde047"/>
+                <path d="M28,33 V45 M21,39 H35" stroke="#451a03" stroke-width="1.2"/>
+                <rect class="xmas-window-glow" x="57" y="33" width="13" height="12" rx="1" fill="#fcd34d"/>
+                <path d="M63.5,33 V45 M57,39 H70" stroke="#451a03" stroke-width="1.2"/>
+                <rect x="40" y="38" width="12" height="20" rx="1" fill="#3f1d0d"/>
+                <circle cx="46" cy="45" r="2.8" fill="none" stroke="#10b981" stroke-width="1.4"/>
+                <circle cx="46" cy="42.5" r="0.9" fill="#f43f5e"/>
+            </g>
+
+            <!-- Hero Decorated Outdoor Christmas Tree (x=642, visible on mobile & desktop) -->
+            <g transform="translate(642, 168)">
+                <rect x="-4" y="-10" width="8" height="14" fill="#3b1f14"/>
+                <polygon class="xmas-pine-front" points="0,-38 -25,-6 25,-6"/>
+                <polygon class="xmas-pine-front" points="0,-58 -20,-24 20,-24"/>
+                <polygon class="xmas-pine-front" points="0,-78 -14,-44 14,-44"/>
+                <path class="xmas-snow-cap" d="M0,-78 L-7,-62 Q0,-65 7,-62 Z"/>
+                <path class="xmas-snow-cap" d="M-11,-41 Q0,-36 11,-41 L7,-46 Q0,-42 -7,-46 Z"/>
+                <path class="xmas-snow-cap" d="M-16,-20 Q0,-14 16,-20 L11,-26 Q0,-21 -11,-26 Z"/>
+                <circle cx="0" cy="-82" r="14" fill="url(#xmasStarGlow)"/>
+                <polygon points="0,-90 2.1,-84.2 8.2,-84 3.3,-80.3 5,-74.5 0,-78 -5,-74.5 -3.3,-80.3 -8.2,-84 -2.1,-84.2" fill="#fde047"/>
+                <circle class="xmas-tree-bulb" cx="-5" cy="-58" r="1.9" fill="#fb7185" style="animation-delay:0.1s"/>
+                <circle class="xmas-tree-bulb" cx="6" cy="-52" r="1.9" fill="#fde047" style="animation-delay:0.5s"/>
+                <circle class="xmas-tree-bulb" cx="-10" cy="-37" r="2.1" fill="#7dd3fc" style="animation-delay:0.9s"/>
+                <circle class="xmas-tree-bulb" cx="2" cy="-34" r="2.0" fill="#34d399" style="animation-delay:1.3s"/>
+                <circle class="xmas-tree-bulb" cx="12" cy="-29" r="1.9" fill="#fb7185" style="animation-delay:1.7s"/>
+                <circle class="xmas-tree-bulb" cx="-14" cy="-14" r="2.2" fill="#fde047" style="animation-delay:0.4s"/>
+                <circle class="xmas-tree-bulb" cx="-2" cy="-16" r="2.0" fill="#fb7185" style="animation-delay:1.1s"/>
+                <circle class="xmas-tree-bulb" cx="13" cy="-12" r="2.1" fill="#7dd3fc" style="animation-delay:1.6s"/>
+            </g>
+
+            <!-- Cute Snowman (x=854, visible on mobile & desktop) -->
+            <g transform="translate(854, 168)">
+                <circle cx="0" cy="-8" r="9.5" fill="#e2e8f0"/>
+                <circle cx="0" cy="-21" r="7" fill="#eef2f6"/>
+                <circle cx="0" cy="-31" r="5" fill="#f8fafc"/>
+                <rect x="-5.5" y="-36.5" width="11" height="2" rx="1" fill="#1e293b"/>
+                <rect x="-3.5" y="-42.5" width="7" height="6" rx="0.8" fill="#1e293b"/>
+                <rect x="-3.5" y="-38" width="7" height="1.5" fill="#e11d48"/>
+                <rect x="-4.8" y="-27.2" width="9.6" height="2.4" rx="1" fill="#e11d48"/>
+                <path d="M2.5,-25.5 L6.5,-19" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="-1.6" cy="-32" r="0.8" fill="#0f172a"/>
+                <circle cx="1.6" cy="-32" r="0.8" fill="#0f172a"/>
+                <polygon points="0,-30.6 5.2,-29.6 0,-29" fill="#f97316"/>
+                <circle cx="0" cy="-22" r="0.9" fill="#0f172a"/>
+                <circle cx="0" cy="-18" r="0.9" fill="#0f172a"/>
+            </g>
+
+            <!-- Secondary Distant Lit Pine (x=1138, desktop) -->
+            <g transform="translate(1138, 168)">
+                <polygon class="xmas-pine-front" points="0,-36 -20,-6 20,-6"/>
+                <polygon class="xmas-pine-front" points="0,-54 -15,-22 15,-22"/>
+                <circle cx="0" cy="-58" r="8" fill="url(#xmasStarGlow)"/>
+                <polygon points="0,-63 1.4,-59 5.5,-59 2.2,-56.5 3.4,-52.5 0,-55 -3.4,-52.5 -2.2,-56.5 -5.5,-59 -1.4,-59" fill="#fde047"/>
+                <circle class="xmas-tree-bulb" cx="-5" cy="-34" r="1.7" fill="#fde047" style="animation-delay:0.3s"/>
+                <circle class="xmas-tree-bulb" cx="6" cy="-27" r="1.7" fill="#fb7185" style="animation-delay:1.0s"/>
+                <circle class="xmas-tree-bulb" cx="-8" cy="-15" r="1.8" fill="#7dd3fc" style="animation-delay:1.5s"/>
+                <circle class="xmas-tree-bulb" cx="7" cy="-13" r="1.8" fill="#34d399" style="animation-delay:0.8s"/>
+            </g>
+
+            <!-- Foreground Snow Drift Bank -->
+            <path class="xmas-hill-front" d="M0,180 Q190,162 410,176 Q640,160 880,176 Q1160,160 1440,178 L1440,200 L0,200 Z"/>
+            <path class="xmas-snow-rim" fill="none" stroke-width="1.8" d="M0,180 Q190,162 410,176 Q640,160 880,176 Q1160,160 1440,178"/>
+        </svg>
     </div>
 
     <!-- Subtle Pointer Glow (Desktop Only) -->
@@ -1554,10 +1584,47 @@
                     </div>
                     <div class="pt-4 border-t border-slate-200 dark:border-white/10">
                         <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Direct Channels</h4>
-                        <div class="flex gap-3">
-                            <a href="https://www.youtube.com/@IndianGeostrat" target="_blank" rel="noopener" class="p-3 rounded-xl bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-red-500/20 hover:text-red-500 transition-all"><i class="fa-brands fa-youtube"></i></a>
-                            <a href="https://x.com/IndianGeostrat" target="_blank" rel="noopener" class="p-3 rounded-xl bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-800 hover:text-white transition-all"><i class="fa-brands fa-x-twitter"></i></a>
-                            <a href="https://linkedin.com/in/indian-geostrat-00918a245" target="_blank" rel="noopener" class="p-3 rounded-xl bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-blue-500/20 hover:text-blue-400 transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <!-- 1. YouTube -->
+                            <a href="https://www.youtube.com/@IndianGeostrat"
+                               target="_blank" rel="noopener noreferrer"
+                               aria-label="YouTube" title="YouTube"
+                               class="w-11 h-11 rounded-xl flex items-center justify-center bg-[#FF0000] text-white text-lg shadow-md hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 transition-all duration-200">
+                                <i class="fa-brands fa-youtube"></i>
+                            </a>
+
+                            <!-- 2. X (Twitter) -->
+                            <a href="https://x.com/IndianGeostrat"
+                               target="_blank" rel="noopener noreferrer"
+                               aria-label="X (Twitter)" title="X (Twitter)"
+                               class="w-11 h-11 rounded-xl flex items-center justify-center bg-[#000000] text-white text-lg ring-1 ring-slate-300 dark:ring-white/25 shadow-md hover:-translate-y-0.5 hover:scale-105 hover:brightness-125 transition-all duration-200">
+                                <i class="fa-brands fa-x-twitter"></i>
+                            </a>
+
+                            <!-- 3. Instagram -->
+                            <a href="https://www.instagram.com/indiangeostrat"
+                               target="_blank" rel="noopener noreferrer"
+                               aria-label="Instagram" title="Instagram"
+                               style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);"
+                               class="w-11 h-11 rounded-xl flex items-center justify-center text-white text-lg shadow-md hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 transition-all duration-200">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+
+                            <!-- 4. LinkedIn -->
+                            <a href="https://www.linkedin.com/in/indian-geostrat-9bb09544a/"
+                               target="_blank" rel="noopener noreferrer"
+                               aria-label="LinkedIn" title="LinkedIn"
+                               class="w-11 h-11 rounded-xl flex items-center justify-center bg-[#0A66C2] text-white text-lg shadow-md hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 transition-all duration-200">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+
+                            <!-- 5. Facebook -->
+                            <a href="https://www.facebook.com/profile.php?id=61595565689675"
+                               target="_blank" rel="noopener noreferrer"
+                               aria-label="Facebook" title="Facebook"
+                               class="w-11 h-11 rounded-xl flex items-center justify-center bg-[#1877F2] text-white text-lg shadow-md hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 transition-all duration-200">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -1627,10 +1694,43 @@
                     <h4 class="font-mono text-xs font-bold uppercase tracking-widest text-white">Contact</h4>
                     <p class="text-sm text-slate-400 leading-relaxed">Street No. 18, DN Block, Sector V,<br>Salt Lake City, Calcutta,<br>West Bengal, 700091</p>
                     <a href="mailto:indiangeostrat@gmail.com" class="block text-sm font-semibold text-saffron hover:underline">indiangeostrat@gmail.com</a>
-                    <div class="flex gap-2.5 pt-2">
-                        <a href="https://www.youtube.com/@IndianGeostrat" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:text-red-400 transition-colors"><i class="fa-brands fa-youtube"></i></a>
-                        <a href="https://x.com/IndianGeostrat" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:text-white transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
-                        <a href="https://linkedin.com/in/indian-geostrat-00918a245" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:text-blue-400 transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                        <!-- 1. YouTube -->
+                        <a href="https://www.youtube.com/@IndianGeostrat"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="YouTube" title="YouTube"
+                           class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#FF0000] text-white text-base shadow-md hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 transition-all duration-200">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <!-- 2. X (Twitter) -->
+                        <a href="https://x.com/IndianGeostrat"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="X (Twitter)" title="X (Twitter)"
+                           class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#000000] text-white text-base ring-1 ring-white/25 shadow-md hover:-translate-y-0.5 hover:scale-105 hover:brightness-125 transition-all duration-200">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                        <!-- 3. Instagram -->
+                        <a href="https://www.instagram.com/indiangeostrat"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="Instagram" title="Instagram"
+                           style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);"
+                           class="w-9 h-9 rounded-xl flex items-center justify-center text-white text-base shadow-md hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 transition-all duration-200">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <!-- 4. LinkedIn -->
+                        <a href="https://www.linkedin.com/in/indian-geostrat-9bb09544a/"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="LinkedIn" title="LinkedIn"
+                           class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0A66C2] text-white text-base shadow-md hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 transition-all duration-200">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <!-- 5. Facebook -->
+                        <a href="https://www.facebook.com/profile.php?id=61595565689675"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="Facebook" title="Facebook"
+                           class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#1877F2] text-white text-base shadow-md hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 transition-all duration-200">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
                     </div>
                 </div>
 
@@ -2858,7 +2958,7 @@
         }
 
         // ============================================================
-        // 10. ANIMATED GLOBAL GEOSTRATEGIC CANVAS
+        // 10. ANIMATED CHRISTMAS SCENE (SNOWFALL, MOON, SANTA & SLEIGH)
         // ============================================================
         function initGeoCanvas() {
             const canvas = document.getElementById("geo-canvas");
@@ -2869,8 +2969,10 @@
             const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             let width = 0, height = 0, dpr = 1;
             let rafId = 0;
-            let nodes = [], stars = [], pulses = [], streaks = [], snowflakes = [], fireworks = [];
-            let angle = 0;
+            let stars = [], snowflakes = [], stardust = [], shootingStars = [], embers = [];
+            let time = 0;
+            let sleighX = 0;
+            let sleighArcOffset = 0;
             let pointer = { x: -9999, y: -9999, nx: 0, ny: 0 };
             const cursorGlow = document.getElementById("cursor-glow");
 
@@ -2887,316 +2989,527 @@
             }
 
             function buildScene() {
-                const nodeCount = Math.min(62, Math.max(26, Math.floor((width * height) / 26000)));
-                const starCount = Math.min(110, Math.max(40, Math.floor((width * height) / 15000)));
-                const palette = [
-                    "253,224,71",  // warm gold
-                    "251,113,133", // festive ruby
-                    "52,211,153",  // pine emerald
-                    "186,230,253"  // arctic ice
-                ];
-
-                nodes = Array.from({ length: nodeCount }, (_, i) => ({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    vx: (Math.random() - 0.5) * 0.36,
-                    vy: (Math.random() - 0.5) * 0.36,
-                    r: 1.4 + Math.random() * 2.1,
-                    color: palette[i % palette.length],
-                    phase: Math.random() * Math.PI * 2
-                }));
-
+                const starCount = Math.min(140, Math.max(55, Math.floor((width * height) / 11000)));
                 stars = Array.from({ length: starCount }, (_, i) => ({
                     x: Math.random() * width,
-                    y: Math.random() * height,
-                    r: 0.5 + Math.random() * 1.5,
-                    depth: 0.3 + Math.random() * 0.9,
+                    y: Math.random() * height * 0.78,
+                    r: 0.55 + Math.random() * 1.55,
+                    depth: 0.25 + Math.random() * 0.9,
                     phase: Math.random() * Math.PI * 2,
-                    speed: 0.015 + Math.random() * 0.028,
-                    tint: i % 3 === 0 ? "254,240,138" : "226,240,255"
+                    speed: 0.015 + Math.random() * 0.032,
+                    cross: i % 16 === 0,
+                    tint: i % 4 === 0 ? "254,240,138" : i % 3 === 0 ? "186,230,253" : "255,255,255"
                 }));
 
-                const snowCount = Math.min(105, Math.max(42, Math.floor((width * height) / 15000)));
+                // 3-layer parallax snowfall: far dust, mid bokeh, near 6-point crystal flakes
+                const snowCount = Math.min(190, Math.max(85, Math.floor((width * height) / 8500)));
                 snowflakes = Array.from({ length: snowCount }, (_, i) => {
-                    const isCrystal = i % 5 === 0;
+                    const layer = i % 10 === 0 ? 2 : i % 3 === 0 ? 1 : 0;
+                    const r = layer === 2 ? 4.4 + Math.random() * 4.8 : layer === 1 ? 2.1 + Math.random() * 2.2 : 0.9 + Math.random() * 1.3;
                     return {
                         x: Math.random() * width,
                         y: Math.random() * height,
-                        r: isCrystal ? 4.2 + Math.random() * 4.5 : 1.1 + Math.random() * 2.8,
-                        vy: isCrystal ? 0.38 + Math.random() * 0.55 : 0.45 + Math.random() * 1.15,
-                        vx: (Math.random() - 0.5) * 0.25,
+                        layer,
+                        r,
+                        vy: layer === 2 ? 0.52 + Math.random() * 0.55 : layer === 1 ? 0.65 + Math.random() * 0.85 : 0.35 + Math.random() * 0.45,
+                        vx: (Math.random() - 0.5) * 0.28,
                         sway: Math.random() * Math.PI * 2,
                         swaySpeed: 0.008 + Math.random() * 0.018,
-                        swayAmp: 0.3 + Math.random() * 0.65,
+                        swayAmp: layer === 2 ? 0.45 + Math.random() * 0.65 : layer === 1 ? 0.35 + Math.random() * 0.55 : 0.18 + Math.random() * 0.28,
                         rot: Math.random() * Math.PI * 2,
-                        rotSpeed: (Math.random() - 0.5) * 0.016,
-                        alpha: isCrystal ? 0.48 + Math.random() * 0.38 : 0.32 + Math.random() * 0.52,
-                        crystal: isCrystal
+                        rotSpeed: (Math.random() - 0.5) * 0.02,
+                        alpha: layer === 2 ? 0.58 + Math.random() * 0.34 : layer === 1 ? 0.48 + Math.random() * 0.42 : 0.28 + Math.random() * 0.38,
+                        altCrystal: i % 20 === 0
                     };
                 });
 
-                pulses = [];
-                streaks = [];
-                fireworks = [];
+                embers = Array.from({ length: 18 }, () => ({
+                    x: Math.random() * width,
+                    y: height * (0.72 + Math.random() * 0.26),
+                    vy: 0.18 + Math.random() * 0.35,
+                    vx: (Math.random() - 0.5) * 0.25,
+                    r: 0.8 + Math.random() * 1.4,
+                    phase: Math.random() * Math.PI * 2
+                }));
+
+                stardust = [];
+                shootingStars = [];
+                sleighX = width * 0.18;
             }
 
-            function spawnFirework() {
-                if (fireworks.length >= 3) return;
-                const fxPalette = ["253,224,71", "251,113,133", "52,211,153", "125,211,252", "255,153,51"];
-                const color = fxPalette[Math.floor(Math.random() * fxPalette.length)];
-                const cx = width * (0.14 + Math.random() * 0.72);
-                const cy = height * (0.12 + Math.random() * 0.46);
-                const count = 16 + Math.floor(Math.random() * 10);
-                const sparks = Array.from({ length: count }, (_, idx) => {
-                    const ang = (Math.PI * 2 * idx) / count + (Math.random() - 0.5) * 0.22;
-                    const spd = 1.0 + Math.random() * 2.1;
-                    return {
-                        x: cx, y: cy,
-                        vx: Math.cos(ang) * spd,
-                        vy: Math.sin(ang) * spd,
-                        r: 1.0 + Math.random() * 1.4
-                    };
+            function drawMoon(isDark) {
+                const mx = width * (width < 640 ? 0.80 : 0.84);
+                const my = Math.max(138, Math.min(220, height * 0.23));
+                const r = width < 640 ? 30 : 48;
+
+                const halo = ctx.createRadialGradient(mx, my, r * 0.6, mx, my, r * 3.8);
+                halo.addColorStop(0, isDark ? "rgba(254, 243, 199, 0.34)" : "rgba(255, 255, 255, 0.72)");
+                halo.addColorStop(0.35, isDark ? "rgba(186, 230, 253, 0.12)" : "rgba(224, 242, 254, 0.36)");
+                halo.addColorStop(1, "rgba(186, 230, 253, 0)");
+                ctx.fillStyle = halo;
+                ctx.beginPath();
+                ctx.arc(mx, my, r * 3.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                const disk = ctx.createRadialGradient(mx - r * 0.28, my - r * 0.28, r * 0.1, mx, my, r);
+                if (isDark) {
+                    disk.addColorStop(0, "#fffdf2");
+                    disk.addColorStop(0.75, "#fef3c7");
+                    disk.addColorStop(1, "#e2e8f0");
+                } else {
+                    disk.addColorStop(0, "#ffffff");
+                    disk.addColorStop(0.85, "#f1f5f9");
+                    disk.addColorStop(1, "#cbd5e1");
+                }
+                ctx.fillStyle = disk;
+                ctx.beginPath();
+                ctx.arc(mx, my, r, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.globalAlpha = isDark ? 0.13 : 0.10;
+                ctx.fillStyle = "#94a3b8";
+                [[-0.32, -0.15, 0.18], [0.22, 0.18, 0.22], [-0.08, 0.35, 0.12], [0.28, -0.26, 0.10]].forEach(([dx, dy, dr]) => {
+                    ctx.beginPath();
+                    ctx.arc(mx + dx * r, my + dy * r, dr * r, 0, Math.PI * 2);
+                    ctx.fill();
                 });
-                fireworks.push({ color, alpha: 0.9, sparks });
+                ctx.restore();
             }
 
-            function drawCrystalFlake(x, y, r, rot, colorStr) {
+            function drawCrystalFlake(x, y, r, rot, colorStr, altStyle) {
                 ctx.save();
                 ctx.translate(x, y);
                 ctx.rotate(rot);
                 ctx.strokeStyle = colorStr;
-                ctx.lineWidth = Math.max(0.8, r * 0.14);
+                ctx.lineWidth = Math.max(0.85, r * 0.13);
                 ctx.lineCap = "round";
                 for (let a = 0; a < 6; a++) {
                     ctx.beginPath();
                     ctx.moveTo(0, 0);
                     ctx.lineTo(0, -r);
-                    ctx.moveTo(0, -r * 0.55);
-                    ctx.lineTo(-r * 0.26, -r * 0.8);
-                    ctx.moveTo(0, -r * 0.55);
-                    ctx.lineTo(r * 0.26, -r * 0.8);
+                    ctx.moveTo(0, -r * 0.52);
+                    ctx.lineTo(-r * 0.28, -r * 0.78);
+                    ctx.moveTo(0, -r * 0.52);
+                    ctx.lineTo(r * 0.28, -r * 0.78);
+                    if (altStyle) {
+                        ctx.moveTo(0, -r * 0.28);
+                        ctx.lineTo(-r * 0.18, -r * 0.44);
+                        ctx.moveTo(0, -r * 0.28);
+                        ctx.lineTo(r * 0.18, -r * 0.44);
+                    }
                     ctx.stroke();
                     ctx.rotate(Math.PI / 3);
                 }
                 ctx.restore();
             }
 
-            function spawnPulse() {
-                if (!nodes.length || pulses.length >= 4) return;
-                const n = nodes[Math.floor(Math.random() * nodes.length)];
-                pulses.push({ x: n.x, y: n.y, r: 4, maxR: 75 + Math.random() * 90, color: n.color, alpha: 0.55 });
-            }
+            function drawReindeer(x, y, phase, scale, isRudolph, isDark) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.scale(scale, scale);
 
-            function spawnStreak() {
-                if (streaks.length >= 3) return;
-                const startX = Math.random() * width * 0.85;
-                const startY = Math.random() * height * 0.45;
-                const speed = 5.5 + Math.random() * 4.5;
-                streaks.push({
-                    x: startX,
-                    y: startY,
-                    vx: speed,
-                    vy: speed * 0.42,
-                    len: 90 + Math.random() * 110,
-                    alpha: 0.65,
-                    color: Math.random() > 0.45 ? "145,229,223" : "255,175,85"
-                });
-            }
+                const bodyCol = isDark ? "#0d1a2f" : "#4a2511";
+                const farLegCol = isDark ? "#081020" : "#35190b";
+                const rimCol = isDark ? "rgba(226, 232, 240, 0.48)" : "rgba(255, 255, 255, 0.25)";
+                const antlerCol = isDark ? "#cbd5e1" : "#5c3317";
 
-            function drawOrbitalRings(isDark) {
-                const cx = width * 0.5 + pointer.nx * 18;
-                const cy = height * 0.46 + pointer.ny * 14;
-                const baseR = Math.min(width, height) * 0.34;
-                const ringConfigs = [
-                    { rx: baseR * 1.25, ry: baseR * 0.44, tilt: -0.34, speed: 1, satColor: "253,224,71", ringAlpha: isDark ? 0.14 : 0.10 },
-                    { rx: baseR * 0.92, ry: baseR * 0.36, tilt: 0.46, speed: -1.35, satColor: "52,211,153", ringAlpha: isDark ? 0.13 : 0.09 }
-                ];
+                const fSwing = Math.sin(phase);
+                const bSwing = Math.sin(phase + Math.PI * 0.92);
 
-                ringConfigs.forEach((ring, idx) => {
-                    ctx.save();
-                    ctx.translate(cx, cy);
-                    ctx.rotate(ring.tilt);
-
+                function leg(hx, hy, swing, isFront, color) {
+                    const thigh = isFront ? swing * 0.65 + 0.55 : -swing * 0.68 - 0.35;
+                    const kneeBend = isFront ? -Math.abs(swing) * 0.9 : Math.max(0, swing) * 0.75 + 0.2;
+                    const kx = hx + Math.sin(thigh) * 10;
+                    const ky = hy + Math.cos(thigh) * 10;
+                    const fx = kx + Math.sin(thigh + kneeBend) * 10.5;
+                    const fy = ky + Math.cos(thigh + kneeBend) * 10.5;
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 2.6;
+                    ctx.lineCap = "round";
+                    ctx.lineJoin = "round";
                     ctx.beginPath();
-                    ctx.ellipse(0, 0, ring.rx, ring.ry, 0, 0, Math.PI * 2);
-                    ctx.strokeStyle = `rgba(${ring.satColor},${ring.ringAlpha})`;
-                    ctx.lineWidth = 1;
-                    ctx.setLineDash(idx === 1 ? [6, 10] : []);
+                    ctx.moveTo(hx, hy);
+                    ctx.lineTo(kx, ky);
+                    ctx.lineTo(fx, fy);
                     ctx.stroke();
-                    ctx.setLineDash([]);
+                }
 
-                    const theta = angle * ring.speed + idx * 1.9;
-                    const sx = Math.cos(theta) * ring.rx;
-                    const sy = Math.sin(theta) * ring.ry;
+                leg(-11, 2, bSwing + 0.45, false, farLegCol);
+                leg(10, 1, fSwing + 0.45, true, farLegCol);
 
-                    const glow = ctx.createRadialGradient(sx, sy, 0, sx, sy, 14);
-                    glow.addColorStop(0, `rgba(${ring.satColor},${isDark ? 0.95 : 0.7})`);
-                    glow.addColorStop(0.4, `rgba(${ring.satColor},0.28)`);
-                    glow.addColorStop(1, `rgba(${ring.satColor},0)`);
+                ctx.strokeStyle = antlerCol;
+                ctx.lineWidth = 1.45;
+                ctx.lineCap = "round";
+                ctx.beginPath();
+                ctx.moveTo(19, -15);
+                ctx.quadraticCurveTo(16, -24, 11, -29);
+                ctx.moveTo(16, -21);
+                ctx.lineTo(19, -27);
+                ctx.moveTo(14, -25);
+                ctx.lineTo(10, -24);
+                ctx.moveTo(21, -15);
+                ctx.quadraticCurveTo(21, -22, 16, -27);
+                ctx.stroke();
+
+                ctx.fillStyle = bodyCol;
+                ctx.strokeStyle = rimCol;
+                ctx.lineWidth = 0.85;
+                ctx.beginPath();
+                ctx.moveTo(-17, -2);
+                ctx.quadraticCurveTo(-21, -7, -18, -9);
+                ctx.quadraticCurveTo(-15, -6, -12, -5);
+                ctx.quadraticCurveTo(-2, -6, 8, -4);
+                ctx.quadraticCurveTo(13, -11, 17, -15);
+                ctx.lineTo(13, -20);
+                ctx.lineTo(19, -17);
+                ctx.quadraticCurveTo(25, -16, 30, -13);
+                ctx.quadraticCurveTo(28, -9.5, 22, -9.5);
+                ctx.quadraticCurveTo(16, -5, 13, 2);
+                ctx.quadraticCurveTo(4, 5, -9, 3);
+                ctx.quadraticCurveTo(-16, 3, -17, -2);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                leg(-12, 2, bSwing, false, bodyCol);
+                leg(9, 1, fSwing, true, bodyCol);
+
+                ctx.strokeStyle = "#ef4444";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(10.5, -5.5);
+                ctx.lineTo(14.2, 0.5);
+                ctx.stroke();
+                ctx.fillStyle = "#fde047";
+                ctx.beginPath();
+                ctx.arc(13.8, 0.4, 1.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (isRudolph) {
+                    const pulse = 0.72 + Math.sin(time * 8) * 0.24;
+                    const glow = ctx.createRadialGradient(30.6, -12.6, 0.5, 30.6, -12.6, 15);
+                    glow.addColorStop(0, `rgba(255, 68, 68, ${pulse})`);
+                    glow.addColorStop(0.45, `rgba(239, 68, 68, ${pulse * 0.45})`);
+                    glow.addColorStop(1, "rgba(239, 68, 68, 0)");
                     ctx.fillStyle = glow;
                     ctx.beginPath();
-                    ctx.arc(sx, sy, 14, 0, Math.PI * 2);
+                    ctx.arc(30.6, -12.6, 15, 0, Math.PI * 2);
                     ctx.fill();
 
-                    ctx.fillStyle = isDark ? "#ffffff" : `rgb(${ring.satColor})`;
+                    ctx.fillStyle = "#ff4d4f";
                     ctx.beginPath();
-                    ctx.arc(sx, sy, 2.3, 0, Math.PI * 2);
+                    ctx.arc(30.6, -12.6, 2.7, 0, Math.PI * 2);
                     ctx.fill();
+                    ctx.fillStyle = "#ffe4e6";
+                    ctx.beginPath();
+                    ctx.arc(29.8, -13.3, 0.9, 0, Math.PI * 2);
+                    ctx.fill();
+                }
 
-                    ctx.restore();
+                ctx.restore();
+            }
+
+            function drawSantaSleigh(cx, cy, s, isDark) {
+                const tilt = -0.065 + Math.sin(time * 2.2) * 0.022;
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.scale(s, s);
+                ctx.rotate(tilt);
+
+                const team = [
+                    { x: -16, y: 2,  phase: time * 7.8 + 0.0, sc: 0.90, rudolph: false },
+                    { x: 30,  y: -5, phase: time * 7.8 + 1.4, sc: 0.93, rudolph: false },
+                    { x: 76,  y: -12, phase: time * 7.8 + 2.9, sc: 0.96, rudolph: false },
+                    { x: 124, y: -20, phase: time * 7.8 + 4.3, sc: 1.00, rudolph: true }
+                ];
+
+                ctx.strokeStyle = isDark ? "rgba(253, 224, 71, 0.78)" : "rgba(180, 83, 9, 0.75)";
+                ctx.lineWidth = 1.25;
+                ctx.beginPath();
+                ctx.moveTo(-74, -4);
+                team.forEach((rd) => {
+                    ctx.lineTo(rd.x + 12 * rd.sc, rd.y - 3 * rd.sc);
+                });
+                ctx.stroke();
+
+                team.forEach((rd) => drawReindeer(rd.x, rd.y, rd.phase, rd.sc, rd.rudolph, isDark));
+
+                ctx.save();
+                ctx.translate(-120, 12);
+
+                if (isDark) {
+                    const sg = ctx.createRadialGradient(-2, -6, 6, -2, -6, 72);
+                    sg.addColorStop(0, "rgba(253, 224, 71, 0.16)");
+                    sg.addColorStop(1, "rgba(253, 224, 71, 0)");
+                    ctx.fillStyle = sg;
+                    ctx.beginPath();
+                    ctx.arc(-2, -6, 72, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.strokeStyle = isDark ? "#fbbf24" : "#b45309";
+                ctx.lineWidth = 2.9;
+                ctx.lineCap = "round";
+                ctx.beginPath();
+                ctx.moveTo(-54, 18);
+                ctx.lineTo(36, 18);
+                ctx.bezierCurveTo(54, 18, 58, 3, 47, -2);
+                ctx.stroke();
+                ctx.lineWidth = 2.1;
+                ctx.beginPath();
+                ctx.moveTo(-34, 18); ctx.lineTo(-30, 6);
+                ctx.moveTo(16, 18);  ctx.lineTo(14, 6);
+                ctx.stroke();
+
+                ctx.fillStyle = "#78350f";
+                ctx.beginPath();
+                ctx.ellipse(-30, -10, 15, 16, -0.25, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = "#10b981";
+                ctx.fillRect(-39, -29, 12, 12);
+                ctx.fillStyle = "#fde047";
+                ctx.fillRect(-34, -29, 2.2, 12);
+                ctx.fillRect(-39, -24, 12, 2.2);
+                ctx.fillStyle = "#f59e0b";
+                ctx.save(); ctx.translate(-22, -26); ctx.rotate(0.28);
+                ctx.fillRect(-5, -5, 10, 10);
+                ctx.fillStyle = "#e11d48";
+                ctx.fillRect(-1, -5, 2, 10);
+                ctx.restore();
+
+                const wave = Math.sin(time * 5.2) * 3.5;
+                ctx.strokeStyle = "#ef4444";
+                ctx.lineWidth = 4.2;
+                ctx.beginPath();
+                ctx.moveTo(4, -24);
+                ctx.quadraticCurveTo(-12, -25 + wave, -24, -18 - wave * 0.6);
+                ctx.stroke();
+
+                ctx.fillStyle = "#b91c1c";
+                ctx.beginPath();
+                ctx.ellipse(6, -12, 12.5, 14, 0.14, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = "#0f172a";
+                ctx.fillRect(-5, -11, 22, 4);
+                ctx.fillStyle = "#fde047";
+                ctx.fillRect(6, -11.5, 5, 5);
+                ctx.fillStyle = "#fde6c4";
+                ctx.beginPath();
+                ctx.arc(10, -28, 7.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath();
+                ctx.moveTo(6, -26);
+                ctx.quadraticCurveTo(22, -24, 18, -14);
+                ctx.quadraticCurveTo(10, -10, 4, -19);
+                ctx.closePath();
+                ctx.fill();
+                const bob = Math.sin(time * 4.5) * 1.8;
+                ctx.fillStyle = "#dc2626";
+                ctx.beginPath();
+                ctx.moveTo(3, -32);
+                ctx.quadraticCurveTo(-2, -46, -14, -36 + bob);
+                ctx.quadraticCurveTo(-2, -36, 15, -31);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(2, -34.5, 14.5, 3.6);
+                ctx.beginPath();
+                ctx.arc(-14.5, -35.5 + bob, 3.4, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = "#b91c1c";
+                ctx.lineWidth = 4.5;
+                ctx.beginPath();
+                ctx.moveTo(11, -18);
+                ctx.lineTo(26, -14);
+                ctx.stroke();
+                ctx.fillStyle = "#1e293b";
+                ctx.beginPath();
+                ctx.arc(26.5, -14, 2.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                const bodyGrad = ctx.createLinearGradient(0, -10, 0, 12);
+                bodyGrad.addColorStop(0, "#dc2626");
+                bodyGrad.addColorStop(1, "#7f1d1d");
+                ctx.fillStyle = bodyGrad;
+                ctx.strokeStyle = isDark ? "#fde047" : "#d97706";
+                ctx.lineWidth = 2.0;
+                ctx.beginPath();
+                ctx.moveTo(-48, -14);
+                ctx.quadraticCurveTo(-40, 2, -20, 2);
+                ctx.lineTo(14, 2);
+                ctx.quadraticCurveTo(34, 2, 42, -16);
+                ctx.quadraticCurveTo(50, -14, 44, -2);
+                ctx.quadraticCurveTo(38, 11, 20, 11);
+                ctx.lineTo(-30, 11);
+                ctx.quadraticCurveTo(-48, 11, -52, -4);
+                ctx.quadraticCurveTo(-55, -14, -48, -14);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.strokeStyle = isDark ? "rgba(253, 224, 71, 0.88)" : "rgba(180, 83, 9, 0.85)";
+                ctx.lineWidth = 1.25;
+                ctx.beginPath();
+                ctx.moveTo(26.5, -14);
+                ctx.quadraticCurveTo(46, -14, 62, -16);
+                ctx.stroke();
+
+                ctx.restore();
+                ctx.restore();
+
+                const txLocal = -172 * s;
+                const tyLocal = 28 * s;
+                return {
+                    x: cx + txLocal * Math.cos(tilt) - tyLocal * Math.sin(tilt),
+                    y: cy + txLocal * Math.sin(tilt) + tyLocal * Math.cos(tilt)
+                };
+            }
+
+            function spawnShootingStar() {
+                if (shootingStars.length >= 2) return;
+                const spd = 6.5 + Math.random() * 4.5;
+                shootingStars.push({
+                    x: Math.random() * width * 0.72,
+                    y: Math.random() * height * 0.28 + 30,
+                    vx: spd,
+                    vy: spd * 0.36,
+                    len: 100 + Math.random() * 90,
+                    alpha: 0.88
                 });
             }
 
             function drawFrame() {
                 const isDark = document.documentElement.classList.contains("dark");
                 ctx.clearRect(0, 0, width, height);
-                angle += 0.0045;
+                time += 0.016;
 
-                // 1. Twinkling parallax stars
                 for (let i = 0; i < stars.length; i++) {
                     const s = stars[i];
-                    s.phase += s.speed;
-                    const alpha = (isDark ? 0.25 : 0.06) + ((Math.sin(s.phase) + 1) * 0.5) * (isDark ? 0.55 : 0.14);
+                    if (!reducedMotion) s.phase += s.speed;
+                    const alpha = (isDark ? 0.3 : 0.06) + ((Math.sin(s.phase) + 1) * 0.5) * (isDark ? 0.68 : 0.16);
                     const px = s.x + pointer.nx * s.depth * 14;
-                    const py = s.y + pointer.ny * s.depth * 14;
-                    ctx.fillStyle = isDark ? `rgba(${s.tint},${alpha})` : `rgba(180,83,9,${alpha * 0.85})`;
+                    const py = s.y + pointer.ny * s.depth * 10;
+                    ctx.fillStyle = isDark ? `rgba(${s.tint},${alpha})` : `rgba(56,189,248,${alpha})`;
                     ctx.beginPath();
                     ctx.arc(px, py, s.r, 0, Math.PI * 2);
                     ctx.fill();
-                }
-
-                // 2. Tilted orbital rings & satellites
-                drawOrbitalRings(isDark);
-
-                // 3. Drifting constellation nodes
-                const connectDist = width < 640 ? 110 : 155;
-                for (let i = 0; i < nodes.length; i++) {
-                    const a = nodes[i];
-                    a.x += a.vx;
-                    a.y += a.vy;
-                    a.phase += 0.025;
-
-                    if (a.x < -10) a.x = width + 10;
-                    if (a.x > width + 10) a.x = -10;
-                    if (a.y < -10) a.y = height + 10;
-                    if (a.y > height + 10) a.y = -10;
-
-                    for (let j = i + 1; j < nodes.length; j++) {
-                        const b = nodes[j];
-                        const dx = a.x - b.x;
-                        const dy = a.y - b.y;
-                        const dist = Math.hypot(dx, dy);
-                        if (dist < connectDist) {
-                            const t = 1 - dist / connectDist;
-                            const lineAlpha = t * (isDark ? 0.24 : 0.14);
-                            ctx.strokeStyle = `rgba(${a.color},${lineAlpha})`;
-                            ctx.lineWidth = t * 1.15;
-                            ctx.beginPath();
-                            ctx.moveTo(a.x, a.y);
-                            ctx.lineTo(b.x, b.y);
-                            ctx.stroke();
-                        }
+                    if (s.cross && isDark) {
+                        const arm = s.r * 3.8 * (0.7 + 0.3 * Math.sin(s.phase));
+                        ctx.strokeStyle = `rgba(${s.tint},${alpha * 0.72})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.beginPath();
+                        ctx.moveTo(px - arm, py); ctx.lineTo(px + arm, py);
+                        ctx.moveTo(px, py - arm); ctx.lineTo(px, py + arm);
+                        ctx.stroke();
                     }
-
-                    // Pointer tether
-                    if (pointer.x > -1000) {
-                        const mdx = a.x - pointer.x;
-                        const mdy = a.y - pointer.y;
-                        const mDist = Math.hypot(mdx, mdy);
-                        if (mDist < 170) {
-                            ctx.strokeStyle = `rgba(255,153,51,${(1 - mDist / 170) * (isDark ? 0.42 : 0.28)})`;
-                            ctx.lineWidth = 1;
-                            ctx.beginPath();
-                            ctx.moveTo(a.x, a.y);
-                            ctx.lineTo(pointer.x, pointer.y);
-                            ctx.stroke();
-                        }
-                    }
-
-                    const pulseScale = 1 + Math.sin(a.phase) * 0.25;
-                    ctx.fillStyle = `rgba(${a.color},${isDark ? 0.85 : 0.6})`;
-                    ctx.beginPath();
-                    ctx.arc(a.x, a.y, a.r * pulseScale, 0, Math.PI * 2);
-                    ctx.fill();
                 }
 
-                // 4. Expanding radar signal pulses
-                if (Math.random() < 0.014) spawnPulse();
-                for (let i = pulses.length - 1; i >= 0; i--) {
-                    const p = pulses[i];
-                    p.r += 0.9;
-                    p.alpha *= 0.978;
-                    ctx.strokeStyle = `rgba(${p.color},${p.alpha * (isDark ? 0.75 : 0.5)})`;
-                    ctx.lineWidth = 1.2;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.stroke();
-                    if (p.r >= p.maxR || p.alpha < 0.02) pulses.splice(i, 1);
-                }
+                drawMoon(isDark);
 
-                // 5. Gliding telemetry streaks
-                if (Math.random() < 0.008) spawnStreak();
-                for (let i = streaks.length - 1; i >= 0; i--) {
-                    const st = streaks[i];
-                    const tailX = st.x - st.len;
-                    const tailY = st.y - st.len * 0.42;
-                    const grad = ctx.createLinearGradient(tailX, tailY, st.x, st.y);
-                    grad.addColorStop(0, `rgba(${st.color},0)`);
-                    grad.addColorStop(1, `rgba(${st.color},${st.alpha * (isDark ? 0.7 : 0.35)})`);
+                if (!reducedMotion && Math.random() < 0.0055) spawnShootingStar();
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const st = shootingStars[i];
+                    const grad = ctx.createLinearGradient(st.x - st.len, st.y - st.len * 0.36, st.x, st.y);
+                    grad.addColorStop(0, "rgba(254,240,138,0)");
+                    grad.addColorStop(1, `rgba(254,249,195,${st.alpha * (isDark ? 0.9 : 0.45)})`);
                     ctx.strokeStyle = grad;
-                    ctx.lineWidth = 1.5;
+                    ctx.lineWidth = 1.6;
                     ctx.beginPath();
-                    ctx.moveTo(tailX, tailY);
+                    ctx.moveTo(st.x - st.len, st.y - st.len * 0.36);
                     ctx.lineTo(st.x, st.y);
                     ctx.stroke();
                     st.x += st.vx;
                     st.y += st.vy;
-                    st.alpha -= 0.008;
-                    if (st.alpha <= 0 || st.x - st.len > width || st.y - st.len > height) streaks.splice(i, 1);
+                    st.alpha -= 0.012;
+                    if (st.alpha <= 0 || st.x - st.len > width) shootingStars.splice(i, 1);
                 }
 
-                // 6. Layered Christmas Snowfall (soft bokeh + crisp 6-point crystals)
+                const sleighScale = width < 640 ? 0.56 : width < 1024 ? 0.82 : 1.02;
+                const spanPad = 240 * sleighScale;
+                if (!reducedMotion) {
+                    sleighX += (width < 640 ? 1.05 : 1.45);
+                    if (sleighX > width + spanPad) {
+                        sleighX = -spanPad;
+                        sleighArcOffset = (Math.random() - 0.5) * 44;
+                    }
+                }
+                const progress = (sleighX + spanPad) / Math.max(width + spanPad * 2, 1);
+                const baseSkyY = Math.max(150, Math.min(270, height * 0.28)) + sleighArcOffset;
+                const sleighY = baseSkyY - Math.sin(progress * Math.PI) * (height < 700 ? 48 : 84) + Math.sin(time * 2.0) * 6;
+                const trailPt = drawSantaSleigh(sleighX, sleighY, sleighScale, isDark);
+
+                if (!reducedMotion) {
+                    for (let k = 0; k < 2; k++) {
+                        stardust.push({
+                            x: trailPt.x + (Math.random() - 0.5) * 8,
+                            y: trailPt.y + (Math.random() - 0.5) * 10,
+                            vx: -0.45 - Math.random() * 0.65,
+                            vy: 0.15 + Math.random() * 0.55,
+                            r: 1.0 + Math.random() * 2.1,
+                            alpha: 0.92,
+                            gold: Math.random() > 0.28
+                        });
+                    }
+                    if (stardust.length > 90) stardust.splice(0, stardust.length - 90);
+                }
+                for (let i = stardust.length - 1; i >= 0; i--) {
+                    const p = stardust[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.alpha -= 0.014;
+                    if (p.alpha <= 0.02) { stardust.splice(i, 1); continue; }
+                    ctx.fillStyle = p.gold
+                        ? `rgba(253,224,71,${p.alpha * (isDark ? 0.9 : 0.65)})`
+                        : `rgba(224,242,254,${p.alpha * (isDark ? 0.9 : 0.7)})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                for (let i = 0; i < embers.length; i++) {
+                    const e = embers[i];
+                    if (!reducedMotion) {
+                        e.phase += 0.03;
+                        e.y -= e.vy;
+                        e.x += e.vx + Math.sin(e.phase) * 0.22;
+                        if (e.y < height * 0.64) { e.y = height + 6; e.x = Math.random() * width; }
+                    }
+                    const ea = (0.18 + 0.25 * (Math.sin(e.phase) + 1) * 0.5) * (isDark ? 1 : 0.5);
+                    ctx.fillStyle = `rgba(253,224,71, ${ea})`;
+                    ctx.beginPath();
+                    ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
                 for (let i = 0; i < snowflakes.length; i++) {
                     const f = snowflakes[i];
                     if (!reducedMotion) {
                         f.sway += f.swaySpeed;
-                        f.x += f.vx + Math.sin(f.sway) * f.swayAmp + pointer.nx * 0.35;
+                        const wind = pointer.nx * (f.layer === 2 ? 0.95 : f.layer === 1 ? 0.55 : 0.25);
+                        f.x += f.vx + Math.sin(f.sway) * f.swayAmp + wind;
                         f.y += f.vy;
                         f.rot += f.rotSpeed;
-                        if (f.y > height + 16) { f.y = -14; f.x = Math.random() * width; }
-                        if (f.x > width + 16) f.x = -14;
-                        if (f.x < -16) f.x = width + 14;
+                        if (f.y > height + 18) { f.y = -14; f.x = Math.random() * width; }
+                        if (f.x > width + 18) f.x = -14;
+                        if (f.x < -18) f.x = width + 14;
                     }
-                    const flakeAlpha = f.alpha * (isDark ? 0.95 : 0.58);
-                    if (f.crystal) {
-                        const col = isDark ? `rgba(235,248,255,${flakeAlpha})` : `rgba(14,116,144,${flakeAlpha * 0.72})`;
-                        drawCrystalFlake(f.x, f.y, f.r, f.rot, col);
+                    const fa = f.alpha * (isDark ? 0.96 : 0.78);
+                    if (f.layer === 2) {
+                        const col = isDark ? `rgba(235, 248, 255, ${fa})` : `rgba(14, 116, 144, ${fa * 0.65})`;
+                        drawCrystalFlake(f.x, f.y, f.r, f.rot, col, f.altCrystal);
                     } else {
-                        ctx.fillStyle = isDark ? `rgba(255,255,255,${flakeAlpha})` : `rgba(56,189,248,${flakeAlpha * 0.52})`;
+                        ctx.fillStyle = isDark ? `rgba(255, 255, 255, ${fa})` : `rgba(255, 255, 255, ${fa})`;
                         ctx.beginPath();
                         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
                         ctx.fill();
+                        if (!isDark && f.layer === 1) {
+                            ctx.strokeStyle = `rgba(56, 189, 248, ${fa * 0.42})`;
+                            ctx.lineWidth = 0.7;
+                            ctx.stroke();
+                        }
                     }
-                }
-
-                // 7. Delicate New Year 2027 Firework Sparkle Bursts
-                if (!reducedMotion && Math.random() < 0.011) spawnFirework();
-                for (let i = fireworks.length - 1; i >= 0; i--) {
-                    const fw = fireworks[i];
-                    fw.alpha -= 0.013;
-                    for (let j = 0; j < fw.sparks.length; j++) {
-                        const sp = fw.sparks[j];
-                        sp.x += sp.vx;
-                        sp.y += sp.vy;
-                        sp.vx *= 0.972;
-                        sp.vy = sp.vy * 0.972 + 0.022;
-                        const a = Math.max(0, fw.alpha) * (isDark ? 0.85 : 0.45);
-                        ctx.fillStyle = `rgba(${fw.color},${a})`;
-                        ctx.beginPath();
-                        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                    if (fw.alpha <= 0.02) fireworks.splice(i, 1);
                 }
 
                 if (!reducedMotion) rafId = requestAnimationFrame(drawFrame);
@@ -3516,7 +3829,7 @@
                     "- Refund Policy: 7-day 50% return policy. Email " + (cfg.CONTACT_EMAIL || "indiangeostrat@gmail.com") + " within 7 days of payment.",
                     "- Owner: " + AI_OWNER_NAME + " (Indian Geostrat).",
                     "- Contact & Headquarters: Street No. 18, DN Block, Sector V, Salt Lake City, Calcutta, West Bengal, 700091. Email: " + (cfg.CONTACT_EMAIL || "indiangeostrat@gmail.com") + ".",
-                    "- Official Channels: YouTube https://www.youtube.com/@IndianGeostrat | X https://x.com/IndianGeostrat | LinkedIn https://linkedin.com/in/indian-geostrat-00918a245.",
+                    "- Official Channels: YouTube https://www.youtube.com/@IndianGeostrat | X https://x.com/IndianGeostrat | Instagram https://www.instagram.com/indiangeostrat | LinkedIn https://www.linkedin.com/in/indian-geostrat-9bb09544a/ | Facebook https://www.facebook.com/profile.php?id=61595565689675.",
                     "- Full Geostrat AI Workspace (https://geostratai.dpdns.org/): Direct users there for file/CSV analysis, image/video generation, slide presentations, live website previews, and Code Lab.",
                     "Do not invent prices, dates, or URLs not listed above."
                 ].join("\n");
@@ -3654,7 +3967,7 @@
                 if (/audio|briefing|listen|অডিও|ऑडियो/.test(q)) {
                     actions.push({ label: "Audio Briefing", key: "audio" });
                 }
-                if (/owner|founder|sayantan|contact|refund|email|address|youtube|twitter|linkedin|রিফান্ড|रिफंड|संपर्क|মালিক|मालिक/.test(q)) {
+                if (/owner|founder|sayantan|contact|refund|email|address|youtube|twitter|instagram|linkedin|facebook|social|channel|রিফান্ড|रिफंड|संपर्क|মালিক|मालिक/.test(q)) {
                     actions.push({ label: "Contact Us", key: "contact" });
                 }
                 if (/image|video|slide|code|csv|pdf|file|studio|workspace/.test(q)) {
@@ -3679,8 +3992,8 @@
                 if (/owner|founder|proprietor|who owns|who runs|sayantan|মালিক|मालिक/.test(q)) {
                     return `**Indian Geostrat Owner**\n• **Owner**: **${AI_OWNER_NAME}**\n• **Email**: [${cfg.CONTACT_EMAIL}](mailto:${cfg.CONTACT_EMAIL})\n• **Headquarters**: Street No. 18, DN Block, Sector V, Salt Lake City, Calcutta, West Bengal, 700091.`;
                 }
-                if (/refund|return|contact|email|address|headquarter|location|calcutta|salt lake|রিফান্ড|रिफंड|संपर्क/.test(q)) {
-                    return `**Contact & Refund Policy**\n• **Owner**: **${AI_OWNER_NAME}**\n• **7-day 50% refund**: email [${cfg.CONTACT_EMAIL}](mailto:${cfg.CONTACT_EMAIL}) within 7 days of payment.\n• **Address**: Street No. 18, DN Block, Sector V, Salt Lake City, Calcutta, West Bengal, 700091.\n• **Channels**: [YouTube](https://www.youtube.com/@IndianGeostrat) · [X](https://x.com/IndianGeostrat) · [LinkedIn](https://linkedin.com/in/indian-geostrat-00918a245)`;
+                if (/refund|return|contact|email|address|headquarter|location|calcutta|salt lake|youtube|twitter|instagram|linkedin|facebook|social|channel|রিফান্ড|रिफंड|संपर्क/.test(q)) {
+                    return `**Contact & Refund Policy**\n• **Owner**: **${AI_OWNER_NAME}**\n• **7-day 50% refund**: email [${cfg.CONTACT_EMAIL}](mailto:${cfg.CONTACT_EMAIL}) within 7 days of payment.\n• **Address**: Street No. 18, DN Block, Sector V, Salt Lake City, Calcutta, West Bengal, 700091.\n• **Channels**: [YouTube](https://www.youtube.com/@IndianGeostrat) · [X](https://x.com/IndianGeostrat) · [Instagram](https://www.instagram.com/indiangeostrat) · [LinkedIn](https://www.linkedin.com/in/indian-geostrat-9bb09544a/) · [Facebook](https://www.facebook.com/profile.php?id=61595565689675)`;
                 }
                 if (/lang|english|hindi|bengali|bangla|বাংলা|हिन्दी/.test(q)) {
                     return "**Supported Languages**\nDaily editions are curated in **English**, **Hindi (हिन्दी)**, and **Bengali (বাংলা)**. Use the language filter chips in the Archive section—and switch my chat language with **EN / বাংলা / हिन्दी** above.";

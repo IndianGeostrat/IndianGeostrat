@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geostrat AI — Social Links Preview</title>
+  <link rel="stylesheet" href="./social-links.css" />
+  <style>
+    :root {
+      --bg-primary: #10131D;
+      --bg-surface: #191F2C;
+      --border-color: #323E53;
+      --text-primary: #F1F5FC;
+      --text-secondary: #ABB8D0;
+      --accent-primary: #91E5DF;
+    }
+    :root[data-theme="light"] {
+      --bg-primary: #FBFAF8;
+      --bg-surface: #FFFDFC;
+      --border-color: #E5DEE7;
+      --text-primary: #241C2B;
+      --text-secondary: #645A6A;
+      --accent-primary: #965124;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+    .card {
+      padding: 2rem 2.2rem;
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      background: var(--bg-surface);
+      display: grid;
+      gap: 1.2rem;
+      justify-items: center;
+      text-align: center;
+    }
+    h1 { margin: 0; font-size: 1.1rem; }
+    p { margin: 0; font-size: 0.85rem; color: var(--text-secondary); }
+    button {
+      padding: 0.45rem 0.9rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    button:hover { border-color: var(--accent-primary); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div>
+      <h1>Geostrat AI Social Links</h1>
+      <p>LinkedIn &bull; Instagram &bull; Facebook</p>
+    </div>
+    <nav class="social-links" aria-label="Social media">
+      <!-- 1. LinkedIn -->
+      <a
+        class="social-link"
+        href="https://www.linkedin.com/in/indian-geostrat-9bb09544a/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+        title="LinkedIn"
+      >
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+          <rect width="24" height="24" rx="5" fill="#0A66C2" />
+          <circle cx="6.95" cy="7.1" r="1.45" fill="#FFFFFF" />
+          <rect x="5.7" y="9.8" width="2.5" height="8.2" fill="#FFFFFF" />
+          <path
+            fill="#FFFFFF"
+            d="M10.2 9.8h2.4v1.12h.03c.35-.64 1.2-1.32 2.47-1.32 2.6 0 3.2 1.7 3.2 3.92V18h-2.5v-4.05c0-.97-.02-2.22-1.55-2.22-1.55 0-1.55 1.05-1.55 2.15V18h-2.5V9.8z"
+          />
+        </svg>
+      </a>
+
+      <!-- 2. Instagram -->
+      <a
+        class="social-link"
+        href="https://www.instagram.com/indiangeostrat"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+        title="Instagram"
+      >
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="ig-brand-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FCAF45" />
+              <stop offset="25%" stop-color="#F77737" />
+              <stop offset="50%" stop-color="#FD1D1D" />
+              <stop offset="75%" stop-color="#C13584" />
+              <stop offset="100%" stop-color="#833AB4" />
+            </linearGradient>
+          </defs>
+          <rect width="24" height="24" rx="5" fill="url(#ig-brand-grad)" />
+          <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+          <circle cx="12" cy="12" r="3.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+          <circle cx="16.4" cy="7.6" r="1.1" fill="#FFFFFF" />
+        </svg>
+      </a>
+
+      <!-- 3. Facebook -->
+      <a
+        class="social-link"
+        href="https://www.facebook.com/profile.php?id=61595565689675"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+        title="Facebook"
+      >
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+          <rect width="24" height="24" rx="5" fill="#1877F2" />
+          <path
+            fill="#FFFFFF"
+            d="M15.8 13.5l.5-3.25h-3.12V8.14c0-.89.43-1.75 1.83-1.75h1.42V3.62c-.62-.11-1.5-.22-2.52-.22-2.57 0-4.25 1.56-4.25 4.38v2.47H6.8v3.25h2.86V24h3.52V13.5h2.62z"
+          />
+        </svg>
+      </a>
+    </nav>
+    <button type="button" onclick="const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';">
+      Toggle light / dark theme
+    </button>
+  </main>
+</body>
+</html>
