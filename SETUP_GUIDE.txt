@@ -1,72 +1,88 @@
-INDIAN GEOSTRAT — UPDATED WEBSITE & GEOSTRAT AI KIT
-====================================================
+INDIAN GEOSTRAT — CHRISTMAS & NEW YEAR 2027 KIT (v4)
+=====================================================
 Owner Visibility: Hidden on website UI & meta tags — AI assistant only
 
 1. FILES INCLUDED IN THIS ZIP:
-   - index.html                                  (Updated Indian Geostrat site: owner name hidden on site UI/meta, kept only inside Geostrat AI widget; JotForm removed; upgraded animated background)
-   - Code.gs                                     (Google Drive Auto-Sync Apps Script Web App)
-   - Gemini_Generated_Image_fa0vuzfa0vuzfa0v.jpg (Indian Geostrat logo)
-   - image_ca9d6d.jpg                            (Google Pay / UPI QR code)
-   - SETUP_GUIDE.txt                             (This guide)
-   - geostrat-ai-workspace/index.html            (Full Geostrat AI Research Workspace source backup; author meta removed, owner kept only in AI instructions)
+   - index.html                                         (Fully fixed Indian Geostrat website: icon-only enhanced AI logo launcher, enhanced tab favicons, inline high-res logos, animated Christmas & New Year 2027 background, twinkling garland, wired cursor glow, fixed header padding)
+   - ig-logo-emblem.png                                 (512x512 enhanced circular transparent Indian Geostrat emblem)
+   - geostrat-ai-emblem.png                             (512x512 enhanced circular Geostrat AI emblem — text removed & crisp padding)
+   - favicon.ico                                        (Multi-size browser tab icon: 16/32/48/64 px)
+   - favicon-32.png                                     (32x32 PNG favicon)
+   - favicon-64.png                                     (64x64 PNG favicon)
+   - favicon-192.png                                    (192x192 PNG icon for Android / PWA)
+   - apple-touch-icon.png                               (180x180 iOS Home Screen icon)
+   - Gemini_Generated_Image_fa0vuzfa0vuzfa0v.jpg        (Original Indian Geostrat logo backup)
+   - Gemini_Generated_Image_xgxp6exgxp6exgxp-clean.jpg  (Original Geostrat AI logo backup)
+   - image_ca9d6d.jpg                                   (Google Pay / UPI QR code)
+   - Code.gs                                            (Google Drive Auto-Sync Apps Script Web App)
+   - SETUP_GUIDE.txt                                    (This guide)
+   - geostrat-ai-workspace/index.html                   (Full Geostrat AI Research Workspace backup with upgraded 256x256 favicon & emblems)
 
-   Keep index.html, Gemini_Generated_Image_fa0vuzfa0vuzfa0v.jpg, and image_ca9d6d.jpg
-   together in the same folder when testing locally or deploying to Netlify.
+   Keep index.html, image_ca9d6d.jpg, favicon.ico, apple-touch-icon.png, and
+   the PNG emblem backups together in the same folder when deploying to Netlify,
+   Vercel, Cloudflare Pages, or GitHub Pages.
+   Note: The main logo, AI logo, and browser tab favicon are also embedded directly
+   inside index.html as high-resolution base64 images so they display sharply even
+   if you open index.html directly via file:// in Chrome!
 
-2. OWNER CONFIGURATION (AI-ONLY):
-   - The owner name is NOT displayed on the website (About, Contact, Footer,
-     site CONFIG, or HTML <meta name="author"> tags).
-   - It is stored ONLY inside the AI:
-     * index.html -> initGeostratAIAssistant() -> AI_OWNER_NAME (used in the
-       cloud system prompt and built-in offline answers when asked).
-     * geostrat-ai-workspace/index.html -> chat system instruction prompts.
+2. WHAT WAS FIXED & UPGRADED IN v4:
+   - Icon-Only Geostrat AI Launcher: Removed the "Geostrat AI" label from the
+     floating bottom-right button when closed — only the enhanced circular emblem
+     and live green pulse dot appear (with hover tooltip "Geostrat AI"). The full
+     name stays inside the chat window header once opened.
+   - Enhanced Logo Quality: Both the Indian Geostrat emblem and the Geostrat AI
+     emblem were centered, cleaned of background fringes/text, sharpened with
+     UnsharpMask, gently boosted in contrast/color richness, and exported cleanly
+     at 512x512 (standalone PNGs) and crisp 256x256 inline WebP.
+   - Browser Tab Logo (Favicon): Added inline 64x64 and 32x32 PNG favicons plus
+     favicon.ico and apple-touch-icon.png so the Indian Geostrat emblem shows in
+     the browser tab on Chrome, Edge, Firefox, Safari, and mobile.
+   - Animated Christmas & New Year 2027 Background:
+     * Festive ruby, evergreen, champagne-gold, and arctic-blue drifting gradients
+     * Rotating festive conic aurora ribbon and twinkling starfield
+     * Layered canvas snowfall (soft bokeh + rotating 6-point crystal snowflakes)
+     * Subtle New Year 2027 firework sparkle bursts
+     * Soft shimmering background greeting watermark ("Merry Christmas & Happy New Year 2027")
+     * Twinkling fairy string lights garland neatly attached below the glass header
+     * Hero holiday greeting banner and live ticker Season's Greetings message
+     * Full dark/light mode adaptation and prefers-reduced-motion support
+   - Website Fixes:
+     * Wired up the ambient #cursor-glow mouse tracker (previously inactive)
+     * Updated main top padding (pt-[118px] sm:pt-[124px]) to clear the ticker,
+       glass header, and twinkling garland cleanly on both mobile and desktop
+     * Added overflow-x: hidden on html to prevent horizontal scrollbars
+     * Upgraded blurry 96x96 WebP emblem/favicon in geostrat-ai-workspace/index.html
 
-3. WHAT WAS UPGRADED IN index.html:
-   - Replaced the old JotForm AI embed with the embedded Geostrat AI floating assistant
-     connected to https://geostrat-shared-ai.srimonbanik2007.workers.dev
-     (/api/cloud/status, /api/cloud/gemini, /api/cloud/chat).
-   - Trained the assistant on live Indian Geostrat site state (owner, IST date,
-     login/trial status, active language filter, Drive sync status, seed archive range)
-     plus a built-in EN / বাংলা / हिन्दी offline fallback and one-click action buttons.
-   - Added direct link to the full workspace at https://geostratai.dpdns.org/.
-   - Embedded the Geostrat AI emblem directly (no broken icon dependency).
-   - Upgraded the animated background with shifting cosmic gradients, a rotating conic
-     silk aurora ribbon, scrolling grid, twinkling parallax starfield, sweeping
-     scanline, tilted orbital rings with satellites, expanding radar pulses, and
-     gliding telemetry streaks (dark & light mode + prefers-reduced-motion support).
+3. QUICK TIP — TURNING OFF THE CHRISTMAS THEME LATER:
+   - In index.html, remove or comment out:
+     * <div class="festive-watermark">...</div>
+     * <div class="festive-garland">...</div>
+     * <!-- Season's Greetings Banner --> block inside the Hero section
+     * The SEASON'S GREETINGS line in renderTickerAndHeroLabels()
+     * Steps 6 (snowfall) and 7 (fireworks) inside drawFrame()
 
-4. CORS SETUP FOR LIVE CLOUDFLARE WORKER:
-   - Because the assistant sends requests from your Indian Geostrat domain
-     (and/or localhost when testing in Chrome) to:
-       https://geostrat-shared-ai.srimonbanik2007.workers.dev
-     make sure your Worker's Access-Control-Allow-Origin header allows your site domain.
-   - If opened offline or directly via file:// where CORS is blocked, the widget
-     automatically switches to "Built-in guide" mode with EN/BN/HI fallback replies
-     and working quick-action buttons.
+4. OWNER CONFIGURATION (AI-ONLY):
+   - Owner name is NOT displayed anywhere on the website UI, About, Contact,
+     Footer, site CONFIG, or <meta name="author"> tags.
+   - Stored ONLY inside the AI scripts:
+     * index.html -> initGeostratAIAssistant() -> AI_OWNER_NAME
+     * geostrat-ai-workspace/index.html -> chat system instruction prompts
 
-5. CONNECT GOOGLE DRIVE AUTO-SYNC (ONE-TIME, 2 MINUTES):
+5. GOOGLE DRIVE AUTO-SYNC (ONE-TIME, 2 MINUTES):
    a) Put all daily newspapers/folders inside one main Google Drive folder.
-      Share that main folder as "Anyone with the link -> Viewer" so readers can open it.
-   b) Copy the folder ID from its URL:
-      https://drive.google.com/drive/folders/YOUR_FOLDER_ID
-   c) Go to https://script.google.com -> New project -> paste Code.gs
+      Share that main folder as "Anyone with the link -> Viewer".
+   b) Copy the folder ID from https://drive.google.com/drive/folders/YOUR_FOLDER_ID
+   c) Open https://script.google.com -> New project -> paste Code.gs
    d) Replace PASTE_YOUR_GOOGLE_DRIVE_FOLDER_ID_HERE with your folder ID.
-   e) Click Deploy -> New deployment -> Web app:
-      - Execute as: Me
-      - Who has access: Anyone
-   f) Copy the generated https://script.google.com/macros/s/.../exec URL.
-   g) Paste it into CONFIG.DRIVE_FEED_URL inside index.html (line ~1757),
-      OR test it instantly by clicking the Gear icon in the Archive bar.
-   h) From then on, simply upload a folder or PDF named with the date
-      (e.g., 2026-12-18 or 18 Dec 2026) — or upload directly without renaming —
-      and the website links that day automatically!
+   e) Deploy -> New deployment -> Web app (Execute as: Me, Access: Anyone).
+   f) Paste the generated /exec URL into CONFIG.DRIVE_FEED_URL in index.html
+      (or test it anytime using the Gear icon in the Archive bar).
 
-6. GOOGLE PAY / UPI DETAILS CONFIGURED:
-   - Kept unchanged from image_ca9d6d.jpg so existing UPI payments remain valid:
+6. GOOGLE PAY / UPI PAYMENT DETAILS:
+   - Unchanged from image_ca9d6d.jpg:
      UPI ID:     srimonbanik2007@okicici
      Payee Name: Srimon Banik
      Price:      Rs 10/month (after 30-day free trial)
-   - For bank-verified automatic payment unlock across devices (no manual UTR),
-     connect a payment gateway (Razorpay / Cashfree) with a backend webhook.
-   - For cross-device accounts & non-resettable free trials, connect Firebase
-     Auth + Firestore. (Current version uses localStorage for immediate testing.)
+   - Worker endpoint: https://geostrat-shared-ai.srimonbanik2007.workers.dev
+     (Ensure Access-Control-Allow-Origin allows your deployed domain; offline
+     or file:// falls back automatically to the built-in EN/BN/HI guide.)
