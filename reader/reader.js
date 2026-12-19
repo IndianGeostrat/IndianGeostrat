@@ -46,7 +46,8 @@ function issue(){
   text('issueLabel',selected===today?'TODAY’S EDITION':'SELECTED EDITION');
   text('issueHeading',friendly(selected,{weekday:'long',day:'numeric',month:'long'}));
   text('issueMeta',catalogError||(published?'This edition is in the archive. Open it to choose your newspaper.':'No edition has been published for this date.'));
-  el('read').hidden=!published;el('read').disabled=false;el('latest').hidden=published;
+  el('mainArchive').hidden=Boolean(window.EDITION_SERVICE)&&!catalogError;
+  el('read').hidden=!published||!window.EDITION_SERVICE;el('read').disabled=false;el('latest').hidden=published;
 }
 async function showMonth(target,pick){
   const seq=++revision;month=target;selected=pick||target+'-01';dates=[];catalogError='';
@@ -57,7 +58,9 @@ async function showMonth(target,pick){
   }catch(error){
     if(seq!==revision)return;
     dates=(previousEditions[target]||[]).map(d=>target+'-'+pad(d));
-    catalogError='Live archive unavailable. Showing previously indexed dates where available.';
+    catalogError=window.EDITION_SERVICE
+      ? 'The live edition list is temporarily unavailable. You can also open the main newspaper archive.'
+      : 'The subscriber reader is awaiting activation. The main newspaper archive is available below.';
   }
   if(!pick&&dates.length)selected=[...dates].sort().at(-1);
   calendar();issue();
@@ -171,6 +174,12 @@ el('pay').onclick=async()=>{
 };
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&account?.pending)checkPayment();});
 function clock(){const now=dateInIndia();text('mastDate',friendly(now,{weekday:'long',day:'numeric',month:'long',year:'numeric'}));text('year',now.slice(0,4));if(today!==now){const follow=selected===today;today=now;if(follow)showMonth(now.slice(0,7),now);}}
+if (!window.EDITION_SERVICE) {
+  el('account').hidden = true;
+  el('join').hidden = true;
+  text('passInfo', 'Reader sign-in is awaiting activation.');
+  text('memberIntro', 'Your free month starts when you first verify your email after the subscriber reader opens.');
+}
 clock();showMonth(month,selected);
 setInterval(()=>{if(document.hidden)return;clock();if(selected===today&&!el('auth').open&&!el('viewer').open&&el('papers').childElementCount===0)showMonth(month,selected);},90000);
 if(token)api('membership').then(value=>{account=value;syncMember();if(value.pending)checkPayment();}).catch(()=>{clearSession();});
